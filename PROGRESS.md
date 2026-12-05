@@ -76,6 +76,6 @@ Plain misspellings in the book (barrium, dessicant, hydrodic, Hypophosphorus) ar
 Do not add qualifiers the book lacks (only, also, never, insoluble, by mouth). Watch Out items feed the Exam traps page.
 
 ## Status (2026-12-05)
-All ten chapters built. Fidelity checker: 0 misses for Ch 3-7, 9, 10; Ch 1, 2, 8 (built before the checker) show symbol-for-name paraphrase misses only (spot-checked: 80:20 = "80 parts helium, 20 parts oxygen", SO2 = sulfur dioxide, Na2O = sodium oxide). Phase 6 (publish) not started; needs approval.
+All ten chapters built. Fidelity checker: 0 misses for Ch 3-7, 9, 10; Ch 1, 2, 8 (built before the checker) show symbol-for-name paraphrase misses only (spot-checked: 80:20 = "80 parts helium, 20 parts oxygen", SO2 = sulfur dioxide, Na2O = sodium oxide). Phase 6 done: source at https://github.com/b1dR0zes/mcq-study-guides (public, branch main); site at https://b1dr0zes.github.io/mcq-study-guides/ served from the gh-pages branch. Update with `npm run deploy` (stop `npm run dev` first). The repo sets core.longpaths and LF line endings locally; the deploy script pushes with the GitHub CLI login.
 - Build note: the dev server watches and rebuilds; run only `node build.mjs --check` while it runs (a manual full build raced it once and left dist without assets). Do a clean full build with the server stopped before Phase 6.
 - Site-wide: .topic-intro max-width changed from 68ch to 60ch (detector line-length finding).
