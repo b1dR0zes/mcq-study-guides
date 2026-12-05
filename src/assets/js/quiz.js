@@ -212,7 +212,6 @@
     a.t = Date.now();
     all[id] = a;
     MCQ.store.set('attempts', all);
-    MCQ.paintStatus();
   }
 
   function bestKey() { return 'best:' + data.scope + ':' + location.pathname; }
@@ -268,9 +267,7 @@
     });
     $('res-rows').innerHTML = order.map(function (k) {
       var r = groups[k];
-      var status = '';
-      if (!byExam && MCQ) { var s = MCQ.statusOf(r.key); status = '<span class="status-cell">' + svg(s, 'st st-' + s) + MCQ.labels[s] + '</span>'; }
-      return '<tr><th scope="row">' + r.title + '</th><td class="tnum">' + r.c + ' / ' + r.n + '</td><td>' + (status || '<span class="muted">·</span>') + '</td></tr>';
+      return '<tr><th scope="row">' + r.title + '</th><td class="tnum">' + r.c + ' / ' + r.n + '</td></tr>';
     }).join('');
 
     // Timed exam: review every question at the end.

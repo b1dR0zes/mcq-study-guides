@@ -120,7 +120,8 @@ async function build() {
     await write(`${s.slug}/flashcards`, tools.flashcardsPage(site, s)), count++;
     for (const c of s.chapters) {
       await write(`${s.slug}/${c.slug}`, pages.chapterPage(site, s, c)), count++;
-      for (const [f, fn] of [['summary', 'summaryPage'], ['recall', 'recallPage'], ['quiz', 'chapterQuizPage'], ['coverage', 'coveragePage']]) await write(`${s.slug}/${c.slug}/${f}`, tools[fn](site, s, c)), count++;
+      for (const [f, fn] of [['summary', 'summaryPage'], ['recall', 'recallPage'], ['quiz', 'chapterQuizPage']]) await write(`${s.slug}/${c.slug}/${f}`, tools[fn](site, s, c)), count++;
+      await write(`${s.slug}/${c.slug}/coverage`, pages.redirectPage('../', 'Chapter')), count++;
       for (const t of c.topics) {
         // Topics are sections of the chapter page now; old topic URLs forward there.
         await write(`${s.slug}/${c.slug}/${t.slug}`, pages.redirectPage(`../#${t.slug}`, t.title, t.slug)), count++;

@@ -282,25 +282,18 @@
       store.set('opened', opened);
     }
   }
-  /* Chapter page: a topic counts as started once its section has sat in the middle of the screen for 3 seconds.
-     The sidebar marks the section being read. */
+  /* Chapter page: the sidebar marks the section being read. */
   var secs = $$('[data-topic-sec]');
   if (secs.length && 'IntersectionObserver' in window) {
-    var timers = {};
     var spyLinks = $$('[data-spy]');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        var key = en.target.dataset.topicSec;
         if (en.isIntersecting) {
           spyLinks.forEach(function (a) {
             if (a.dataset.spy === en.target.id) a.setAttribute('aria-current', 'location');
             else a.removeAttribute('aria-current');
           });
-          timers[key] = setTimeout(function () {
-            var op = store.get('opened', {});
-            if (!op[key]) { op[key] = Date.now(); store.set('opened', op); paintStatus(); }
-          }, 3000);
-        } else clearTimeout(timers[key]);
+        }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     secs.forEach(function (s) { io.observe(s); });
