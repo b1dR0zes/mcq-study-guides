@@ -86,3 +86,4 @@ All ten chapters built. Fidelity checker: 0 misses for Ch 3-7, 9, 10; Ch 1, 2, 8
 - Full notes sit in a folded "Full notes" panel under each section's quick review.
 - New `diagram` block: shapes in `lib/figures.mjs`, every label word in the topic file. Six so far: tooth (7.2), radiation ranges (10.1), fluid compartments (4.1), GI tract (5.1), Brønsted acid/base (2.1), antidote mechanisms (8.5). Only draw parts the topic text names.
 - Removed by request: the coverage checklist page (URL redirects to the chapter), topic status markers (New/Learning/Mastered) and the Exam traps box. Chapter pages and the side menu end with previous/next chapter links.
+- Quiz rule (user request): every question is recall, a direct question on what the book says. No scenario stems. The build rejects any other kind.

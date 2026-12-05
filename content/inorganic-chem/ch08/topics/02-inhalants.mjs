@@ -385,7 +385,7 @@ export default {
   questions: [
     {
       id: 'ch08-inh-o2-vs-n2o-test',
-      kind: 'understanding',
+      kind: 'recall',
       page: 104,
       text: `Oxygen and nitrous oxide both support combustion. Which test does the book use to tell them apart?`,
       options: [
@@ -409,9 +409,9 @@ export default {
     },
     {
       id: 'ch08-inh-heliox-density',
-      kind: 'application',
+      kind: 'recall',
       page: 103,
-      text: `A patient has narrowed airways and struggles to breathe. Why does the book recommend an 80% helium–20% oxygen mixture?`,
+      text: `Why does the book recommend an 80% helium–20% oxygen mixture for patients with narrowed airways?`,
       options: [
         { t: 'It has one third the density of air, so it passes through restricted airways more easily.', ok: true, why: 'Ease of passing through a small opening depends on density. The 80:20 mix has one third the density of air (p. 103).' },
         { t: 'It supports combustion more energetically than air.', why: 'That describes oxygen (p. 102). Helium does not support combustion (p. 103).' },
@@ -445,7 +445,7 @@ export default {
     },
     {
       id: 'ch08-inh-o2-limit',
-      kind: 'understanding',
+      kind: 'recall',
       page: 102,
       text: `Why should pure oxygen be given only for a limited time?`,
       options: [
@@ -469,9 +469,9 @@ export default {
     },
     {
       id: 'ch08-inh-dentist',
-      kind: 'application',
+      kind: 'recall',
       page: 104,
-      text: `A dentist needs brief anesthesia to extract a tooth. Which gas fits this use?`,
+      text: `Which gas does the book name for brief anesthesia during dental extractions?`,
       options: [
         { t: 'Nitrous oxide', ok: true, why: 'Nitrous oxide is inhaled for momentary anesthesia, as by a dentist extracting teeth or opening abscesses (p. 104).' },
         { t: 'Oxygen', why: 'Oxygen relieves cyanosis and dyspnea and is given in some poisonings (p. 102).' },
@@ -481,7 +481,7 @@ export default {
     },
     {
       id: 'ch08-inh-diving',
-      kind: 'understanding',
+      kind: 'recall',
       page: 103,
       text: `Why are helium–oxygen mixtures used in high-pressure underwater diving?`,
       options: [
@@ -493,7 +493,7 @@ export default {
     },
     {
       id: 'ch08-inh-dry-ice',
-      kind: 'understanding',
+      kind: 'recall',
       page: 103,
       text: `What makes dry ice useful as a refrigerant?`,
       options: [

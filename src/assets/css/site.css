@@ -739,3 +739,6 @@ a.plain:hover { color: var(--accent-ink); text-decoration: underline; }
 .side-pager .pg-none { display: none; }
 @media (max-width: 720px) { .ch-pager { grid-template-columns: 1fr; } .ch-pager .pg-none { display: none; } }
 @media print { .ch-pager, .side-pager { display: none; } }
+
+/* Anything marked hidden stays hidden, whatever display rule it has. */
+@media screen { [hidden] { display: none !important; } }

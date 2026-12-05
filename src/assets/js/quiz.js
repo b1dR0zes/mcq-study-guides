@@ -27,7 +27,6 @@
   var scoreEl = $('q-score');
   var barEl = $('q-bar');
 
-  var KIND = { recall: 'Recall', understanding: 'Understanding', application: 'Application' };
   var svg = function (n, cls) { return '<svg class="' + (cls || 'icon') + '" aria-hidden="true" focusable="false"><use href="#i-' + n + '"/></svg>'; };
 
   function shuffle(list) {
@@ -135,7 +134,7 @@
     optsEl.classList.remove('answered');
     var q = current.q;
     var where = data.scope === 'topic' ? '' : '<span class="tag tag-plain">' + (data.scope === 'exam' ? 'Ch ' + q.chn + ' · ' : '') + q.tn + ' ' + q.tt + '</span>';
-    tagsEl.innerHTML = '<span class="tag">' + KIND[q.kind] + '</span>' + where + '<span class="pg">' + q.page + '</span>';
+    tagsEl.innerHTML = where + '<span class="pg">' + q.page + '</span>';
     textEl.innerHTML = q.text;
     optsEl.innerHTML = current.options.map(function (o, i) {
       return '<li><button class="opt" type="button" data-i="' + i + '" aria-pressed="false"><span class="key" aria-hidden="true">' + (i + 1) + '</span><span class="ot">' + o.t + '</span><span class="verdict"></span><span class="why">' + o.why + '</span></button></li>';
