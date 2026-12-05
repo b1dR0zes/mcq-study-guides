@@ -1,4 +1,4 @@
-# MCQ Study Guides
+# Finals Study Guide
 
 A free study site with short notes, multiple-choice practice and flashcards. The first subject is Inorganic Medicinal Chemistry, built chapter by chapter from *Essentials of Inorganic Medicinal Chemistry* by Tan and See (2017 updated edition). All notes are written in our own words and cite the book's page numbers. Mnemonics are study aids and are not from the book.
 
