@@ -182,26 +182,27 @@
       syncRecallAll();
     });
   });
-  var recallAll = $('[data-recall-all]');
+  /* Each "Hide all answers" button covers its own section (or layer, or the page). */
+  var recallAlls = $$('[data-recall-all]');
+  function scopeOf(btn) { return btn.closest('[data-recall-scope]') || btn.closest('.layer') || document; }
   function syncRecallAll() {
-    if (!recallAll) return;
-    var scope = recallAll.closest('.layer') || document;
-    var zones = $$('[data-recall-zone]', scope);
-    var on = zones.length > 0 && zones.every(function (z) { return z.classList.contains('recall-on'); });
-    recallAll.setAttribute('aria-pressed', String(on));
-    var span = $('span', recallAll);
-    if (span) span.textContent = on ? 'Show all answers' : 'Hide all answers';
-    var use = $('use', recallAll);
-    if (use) use.setAttribute('href', on ? '#i-eye' : '#i-eye-off');
-  }
-  if (recallAll) {
-    recallAll.addEventListener('click', function () {
-      var scope = recallAll.closest('.layer') || document;
-      var on = recallAll.getAttribute('aria-pressed') !== 'true';
-      $$('[data-recall-zone]', scope).forEach(function (z) { setRecall(z, on); });
-      syncRecallAll();
+    recallAlls.forEach(function (btn) {
+      var zones = $$('[data-recall-zone]', scopeOf(btn));
+      var on = zones.length > 0 && zones.every(function (z) { return z.classList.contains('recall-on'); });
+      btn.setAttribute('aria-pressed', String(on));
+      var span = $('span', btn);
+      if (span) span.textContent = on ? 'Show all answers' : 'Hide all answers';
+      var use = $('use', btn);
+      if (use) use.setAttribute('href', on ? '#i-eye' : '#i-eye-off');
     });
   }
+  recallAlls.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var on = btn.getAttribute('aria-pressed') !== 'true';
+      $$('[data-recall-zone]', scopeOf(btn)).forEach(function (z) { setRecall(z, on); });
+      syncRecallAll();
+    });
+  });
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
     var el = e.target.closest('.recall-on .rc:not(.shown)');
@@ -281,6 +282,29 @@
       store.set('opened', opened);
     }
   }
+  /* Chapter page: a topic counts as started once its section has sat in the middle of the screen for 3 seconds.
+     The sidebar marks the section being read. */
+  var secs = $$('[data-topic-sec]');
+  if (secs.length && 'IntersectionObserver' in window) {
+    var timers = {};
+    var spyLinks = $$('[data-spy]');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var key = en.target.dataset.topicSec;
+        if (en.isIntersecting) {
+          spyLinks.forEach(function (a) {
+            if (a.dataset.spy === en.target.id) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
+          });
+          timers[key] = setTimeout(function () {
+            var op = store.get('opened', {});
+            if (!op[key]) { op[key] = Date.now(); store.set('opened', op); paintStatus(); }
+          }, 3000);
+        } else clearTimeout(timers[key]);
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(function (s) { io.observe(s); });
+  }
   paintStatus();
 
   /* ---------- Coverage checklist ticks (keyed by text hash) ---------- */
@@ -305,5 +329,63 @@
   }
 
   // Shared with quiz.js.
-  window.MCQ = { store: store, statusOf: statusOf, labels: LABELS, paintStatus: paintStatus };
+  /* ---------- Sound: soft chimes made with Web Audio, quiet by default ---------- */
+  var sfx = (function () {
+    var on = store.get('sound', true) !== false;
+    var ctx = null, out = null;
+    var btn = document.getElementById('sound-btn');
+    function paint() {
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', String(on));
+      btn.title = on ? 'Sound on: click to mute' : 'Sound off: click to turn on';
+    }
+    function audio() {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+        out = ctx.createGain();
+        out.gain.value = 0.16;
+        out.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+    /* One marimba-like note: a sine with a quiet octave partial and a fast exponential decay. */
+    function note(freq, at, len, vol) {
+      var c = audio(); if (!c) return;
+      var t = c.currentTime + (at || 0);
+      [[1, 1], [4, 0.12]].forEach(function (h) {
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine';
+        o.frequency.value = freq * h[0];
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime((vol || 1) * h[1], t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + (len || 0.5) / (h[0] > 1 ? 3 : 1));
+        o.connect(g); g.connect(out);
+        o.start(t); o.stop(t + (len || 0.5) + 0.05);
+      });
+    }
+    var SOUNDS = {
+      correct: function () { note(659.25, 0, 0.45, 0.8); note(987.77, 0.09, 0.6, 0.7); },
+      wrong: function () { note(196, 0, 0.22, 0.7); note(174.61, 0.12, 0.3, 0.6); },
+      flip: function () { note(523.25, 0, 0.18, 0.35); },
+      finish: function () { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { note(f, i * 0.09, 0.7, 0.6); }); },
+      milestone: function () { note(783.99, 0, 0.35, 0.6); note(1174.66, 0.07, 0.55, 0.55); }
+    };
+    function play(name) {
+      if (!on || !SOUNDS[name]) return;
+      try { SOUNDS[name](); } catch (e) { /* audio blocked */ }
+    }
+    paint();
+    if (btn) btn.addEventListener('click', function () {
+      on = !on;
+      store.set('sound', on);
+      paint();
+      if (on) play('flip');
+    });
+    return { play: play };
+  })();
+
+  window.MCQ = { sfx: sfx, store: store, statusOf: statusOf, labels: LABELS, paintStatus: paintStatus };
 })();

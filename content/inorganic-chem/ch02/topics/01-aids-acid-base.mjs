@@ -7,6 +7,15 @@ export default {
   intro: { html: 'The book sorts pharmaceutical aids into five classes. It then uses the Brønsted theory for acids and bases, because drugs and body fluids are mostly aqueous.', page: 25 },
   quick: [
     {
+      type: 'diagram',
+      id: 'proton-diagram',
+      art: 'proton',
+      title: 'Brønsted acids and bases',
+      page: 26,
+      caption: 'The acid gives its proton to the base.',
+      labels: { acid: 'Acid: proton donor', base: 'Base: proton acceptor', proton: 'Proton', conjugateBase: 'Conjugate base', conjugateAcid: 'Conjugate acid' }
+    },
+    {
       type: 'table',
       id: 'five-aids',
       title: 'The five classes of pharmaceutical aids',

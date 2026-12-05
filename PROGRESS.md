@@ -79,3 +79,9 @@ Do not add qualifiers the book lacks (only, also, never, insoluble, by mouth). W
 All ten chapters built. Fidelity checker: 0 misses for Ch 3-7, 9, 10; Ch 1, 2, 8 (built before the checker) show symbol-for-name paraphrase misses only (spot-checked: 80:20 = "80 parts helium, 20 parts oxygen", SO2 = sulfur dioxide, Na2O = sodium oxide). Phase 6 done: source at https://github.com/b1dR0zes/mcq-study-guides (public, branch main); site at https://b1dr0zes.github.io/mcq-study-guides/ served from the gh-pages branch. Update with `npm run deploy` (stop `npm run dev` first). The repo sets core.longpaths and LF line endings locally; the deploy script pushes with the GitHub CLI login.
 - Build note: the dev server watches and rebuilds; run only `node build.mjs --check` while it runs (a manual full build raced it once and left dist without assets). Do a clean full build with the server stopped before Phase 6.
 - Site-wide: .topic-intro max-width changed from 68ch to 60ch (detector line-length finding).
+
+## Layout change (one page per chapter) and diagrams
+- Each chapter is now one page. Topics are numbered sections (`#topic-slug`); ids inside a section get the topic slug as a prefix (`scopeIds` in `lib/pages.mjs`), so `@chNN/slug#anchor` resolves to `chNN/#slug-anchor`.
+- Practice lives only on the separate quiz pages (chapter quiz, combined exam). Old topic and practice URLs are redirect stubs.
+- Full notes sit in a folded "Full notes" panel under each section's quick review.
+- New `diagram` block: shapes in `lib/figures.mjs`, every label word in the topic file. Six so far: tooth (7.2), radiation ranges (10.1), fluid compartments (4.1), GI tract (5.1), Brønsted acid/base (2.1), antidote mechanisms (8.5). Only draw parts the topic text names.

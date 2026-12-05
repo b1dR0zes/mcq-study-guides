@@ -49,6 +49,8 @@
   var log = [];
   var timer = null;
   var deadline = 0;
+  var runOk = 0;      // correct answers in a row, for the milestone chime
+  var sfx = function (n) { if (MCQ && MCQ.sfx) MCQ.sfx.play(n); };
 
   function item(q) { return { q: q, options: shuffle(q.options), need: 2 }; }
 
@@ -85,7 +87,7 @@
       return false;
     }
     total = queue.length;
-    asked = 0; score = 0; log = [];
+    asked = 0; score = 0; log = []; runOk = 0;
     if (setup) setup.hidden = true;
     results.hidden = true;
     run.hidden = false;
@@ -138,6 +140,7 @@
     optsEl.innerHTML = current.options.map(function (o, i) {
       return '<li><button class="opt" type="button" data-i="' + i + '" aria-pressed="false"><span class="key" aria-hidden="true">' + (i + 1) + '</span><span class="ot">' + o.t + '</span><span class="verdict"></span><span class="why">' + o.why + '</span></button></li>';
     }).join('');
+    run.classList.remove('q-in'); void run.offsetWidth; run.classList.add('q-in');
     liveEl.textContent = '';
     nextBtn.disabled = true;
     var last = mode === 'timed' || mode === 'practice' ? queue.length === 0 : false;
@@ -152,6 +155,7 @@
       pending = i;
       Array.prototype.forEach.call(optsEl.querySelectorAll('.opt'), function (b, j) { b.classList.toggle('picked', j === i); b.setAttribute('aria-pressed', String(j === i)); });
       nextBtn.disabled = false;
+      sfx('flip');
       return;
     }
     commit(i);
@@ -182,6 +186,8 @@
       else if (j === i) v.innerHTML = svg('x') + 'Wrong · your answer';
       else v.textContent = 'Wrong';
     });
+    runOk = ok ? runOk + 1 : 0;
+    sfx(!ok ? 'wrong' : runOk % 5 === 0 ? 'milestone' : 'correct');
     var right = current.options.filter(function (o) { return o.ok; })[0];
     liveEl.textContent = ok ? 'Correct. ' + plain(current.options[i].why) : 'Wrong. The answer is: ' + plain(right.t) + '. ' + plain(right.why);
     if (mode === 'mistakes') {
@@ -232,6 +238,7 @@
     if (mode === 'timed' && reason === 'time' && pending >= 0 && !answered) commit(pending);
     run.hidden = true;
     results.hidden = false;
+    sfx('finish');
     var n = log.length;
     var unanswered = mode === 'timed' ? total - n : 0;
     var line;

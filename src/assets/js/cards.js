@@ -54,6 +54,8 @@
     show();
   }
 
+  var sfx = function (n) { if (MCQ && MCQ.sfx) MCQ.sfx.play(n); };
+
   function show() {
     card = queue.shift();
     if (!card) return done();
@@ -71,6 +73,7 @@
   function flip() {
     if (!card || !$('fc-back').hidden) return;
     $('fc-back').hidden = false;
+    sfx('flip');
     $('fc-flip').hidden = true;
     $('fc-grade').hidden = false;
     $('fc-good').focus();
@@ -85,6 +88,7 @@
     s[card.id] = x;
     setState(s);
     stats();
+    sfx(!queue.length ? 'finish' : good ? 'correct' : 'wrong');
     show();
   }
 

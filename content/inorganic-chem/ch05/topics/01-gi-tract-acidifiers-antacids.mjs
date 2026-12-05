@@ -7,6 +7,15 @@ export default {
   intro: { html: 'Too little stomach acid calls for an acidifier; too much calls for an antacid. This topic covers the GI tract, achlorhydria, peptic ulcers and what makes a good antacid.', page: 69 },
   quick: [
     {
+      type: 'diagram',
+      id: 'gi-diagram',
+      art: 'gitract',
+      title: 'The GI tract, mouth to anus',
+      page: 69,
+      caption: 'Simplified drawing.',
+      labels: { oral: 'Oral cavity', pharynx: 'Pharynx', esophagus: 'Esophagus', stomach: 'Stomach', small: 'Small intestine', large: 'Large intestine', rectum: 'Rectum', anus: 'Anus' }
+    },
+    {
       type: 'numbers',
       id: 'acid-numbers',
       items: [

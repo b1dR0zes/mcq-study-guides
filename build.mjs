@@ -70,9 +70,9 @@ function resolveLinks(dir, html, site) {
     const c = subject?.chapters.find((x) => x.slug === ch);
     const t = c?.topics.find((x) => x.slug === tp);
     if (!t || (h && !t.anchors.has(h.slice(1)))) linkErrors.push(`${dir}: broken cross-link @${p}${h}`);
-    const to = `${subject?.slug}/${p}`;
+    const to = `${subject?.slug}/${ch}`;
     const r = path.posix.relative('/' + dir, '/' + to) || '.';
-    return `href="${r}/${h}"`;
+    return `href="${r}/#${h ? `${tp}-${h.slice(1)}` : tp}"`;
   });
 }
 
@@ -122,8 +122,9 @@ async function build() {
       await write(`${s.slug}/${c.slug}`, pages.chapterPage(site, s, c)), count++;
       for (const [f, fn] of [['summary', 'summaryPage'], ['recall', 'recallPage'], ['quiz', 'chapterQuizPage'], ['coverage', 'coveragePage']]) await write(`${s.slug}/${c.slug}/${f}`, tools[fn](site, s, c)), count++;
       for (const t of c.topics) {
-        await write(`${s.slug}/${c.slug}/${t.slug}`, pages.topicStudyPage(site, s, c, t)), count++;
-        await write(`${s.slug}/${c.slug}/${t.slug}/practice`, pages.topicPracticePage(site, s, c, t)), count++;
+        // Topics are sections of the chapter page now; old topic URLs forward there.
+        await write(`${s.slug}/${c.slug}/${t.slug}`, pages.redirectPage(`../#${t.slug}`, t.title, t.slug)), count++;
+        await write(`${s.slug}/${c.slug}/${t.slug}/practice`, pages.redirectPage('../../quiz/', 'Chapter quiz')), count++;
       }
     }
   }

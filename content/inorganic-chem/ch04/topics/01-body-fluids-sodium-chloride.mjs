@@ -7,6 +7,15 @@ export default {
   intro: { html: 'Body fluids keep cells and tissues in a constant environment. They sit in three compartments, each with its own mix of ions. Sodium and chloride are the main ions outside the cells.', page: 55 },
   quick: [
     {
+      type: 'diagram',
+      id: 'compartments-diagram',
+      art: 'compartments',
+      title: 'The three body fluid compartments',
+      page: [55, 56],
+      caption: 'Simplified drawing: a cell, the fluid around it and a blood vessel.',
+      labels: { intracellular: 'Intracellular', intracellularIons: 'K⁺, Mg²⁺, phosphate', interstitial: 'Interstitial', plasma: 'Plasma and vascular', extracellular: 'Extracellular: Na⁺, Cl⁻, bicarbonate' }
+    },
+    {
       type: 'table',
       id: 'compartments',
       title: 'Where the ions sit',

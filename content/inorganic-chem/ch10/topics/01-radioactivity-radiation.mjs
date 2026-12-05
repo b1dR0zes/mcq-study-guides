@@ -7,6 +7,15 @@ export default {
   intro: { html: 'A radionuclide decays and gives off radiation. Radium was the first used in medicine, in 1901. The three radiation types differ in what they are made of and how far they travel.', page: 125 },
   quick: [
     {
+      type: 'diagram',
+      id: 'range-diagram',
+      art: 'radiation',
+      title: 'How far each radiation travels in tissue',
+      page: 126,
+      caption: 'Not to scale.',
+      labels: { alpha: 'Alpha: less than 100 µm', beta: 'Beta: up to about 1 mm', gamma: 'Gamma: passes through more than 25 cm', tissue: 'Tissue' }
+    },
+    {
       type: 'table',
       id: 'radiation-types',
       title: 'The three radiation types',

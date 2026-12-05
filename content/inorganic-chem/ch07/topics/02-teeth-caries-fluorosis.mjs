@@ -7,6 +7,15 @@ export default {
   intro: { html: 'Teeth are the hardest substance in the body. Caries starts as a soft patch of enamel and ends as a cavity. Fluoride prevents caries, but too much during tooth development mottles the enamel.', page: 96 },
   quick: [
     {
+      type: 'diagram',
+      id: 'tooth-diagram',
+      art: 'tooth',
+      title: 'Tooth structure',
+      page: 96,
+      caption: 'Simplified cross-section of a molar.',
+      labels: { enamel: 'Enamel', dentin: 'Dentin', pulp: 'Pulp', ligament: 'Periodontal ligament', gum: 'Gum', cementum: 'Cementum', jawbone: 'Jawbone' }
+    },
+    {
       type: 'table',
       id: 'tooth-parts',
       title: 'Parts of a tooth',

@@ -7,6 +7,15 @@ export default {
   intro: { html: 'An antidote counteracts a poison. It usually works in one of three ways: by producing other effects, by changing the poison chemically, or by stopping its absorption.', page: 107 },
   quick: [
     {
+      type: 'diagram',
+      id: 'antidote-diagram',
+      art: 'antidotes',
+      title: 'Three ways an antidote works',
+      page: 107,
+      caption: 'Simplified pictures.',
+      labels: { physiological: 'Physiological', physiologicalText: 'Produces other effects', chemical: 'Chemical', chemicalText: 'Changes the chemical nature of the poison', mechanical: 'Mechanical', mechanicalText: 'Stops the poison being absorbed' }
+    },
+    {
       type: 'table',
       id: 'three-ways',
       title: 'Three ways antidotes work',
