@@ -1,0 +1,16 @@
+{
+  "name": "mcq-study-guides",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static MCQ study guide site built from per-chapter content files.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node --watch-path=lib --watch-path=build.mjs build.mjs --serve --watch",
+    "check": "node build.mjs --check",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
