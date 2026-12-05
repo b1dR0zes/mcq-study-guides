@@ -8,6 +8,15 @@ export default {
   intro: { html: 'Mixing antacids balances magnesium’s laxative effect against the constipation of calcium and aluminum. Mixtures also neutralize better. Know each brand by its contents.', page: 74 },
   quick: [
     {
+      type: 'diagram',
+      id: 'antacid-balance',
+      art: 'seesaw',
+      title: 'Why antacids are combined',
+      page: 74,
+      caption: 'Each side offsets the other’s effect on the bowel.',
+      labels: { left: 'Calcium and aluminum antacids', leftText: 'Constipation', right: 'Magnesium antacids', rightText: 'Laxative effect', combo: 'Combined: the effects offset each other, and the mixture neutralizes more effectively' }
+    },
+    {
       type: 'table',
       id: 'combos',
       title: 'Combination products',

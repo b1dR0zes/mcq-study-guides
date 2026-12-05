@@ -8,6 +8,15 @@ export default {
   intro: { html: 'A buffer resists big pH changes when a little acid or base is added. The book covers how buffers work, how to choose one, the phosphate and borate systems, and the standard buffer solutions used in analysis.', page: 30 },
   quick: [
     {
+      type: 'diagram',
+      id: 'buffer-action',
+      art: 'buffer',
+      title: 'How an acetic acid–acetate buffer works',
+      page: 30,
+      caption: 'A weak acid and its salt resist drastic pH change when small amounts of acid or base are added.',
+      labels: { acidIn: 'Acid added', baseIn: 'Base added', buffer: 'Buffer', salt: 'Acetate (the salt)', weakAcid: 'Acetic acid (the weak acid)', acidOut: 'Reacts with acetate to form acetic acid and water', baseOut: 'Reacts with acetic acid to form acetate and water' }
+    },
+    {
       type: 'flow',
       id: 'buffer-mechanism',
       title: 'How an acetic acid–acetate buffer absorbs acid and base',

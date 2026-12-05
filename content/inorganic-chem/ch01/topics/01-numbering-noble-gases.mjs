@@ -7,6 +7,15 @@ export default {
   intro: { html: 'Elements in a group share physical and chemical traits because their outermost electron shells are alike. Three numbering systems exist; the book mixes old and new. The noble gases come first.', page: 1 },
   quick: [
     {
+      type: 'diagram',
+      id: 'group-map',
+      art: 'groups',
+      title: 'Where the families sit',
+      page: 1,
+      caption: 'Simplified table shape. Shaded columns have a family name in this chapter; groups 4 to 10 are covered as subgroups.',
+      labels: { g1: 'Group 1: alkali metals', g2: 'Group 2: alkaline earth metals', g3: 'Group 3: lanthanides and actinides', g11: 'Group 11: coinage metals', g12: 'Group 12: volatile metals', g13: 'Group 13: boron family', g14: 'Group 14: carbon family', g15: 'Group 15: nitrogen family', g16: 'Group 16: chalcogens', g17: 'Group 17: halogens', g18: 'Group 18: noble gases' }
+    },
+    {
       type: 'table',
       id: 'numbering-systems',
       title: 'Three ways to number the groups',

@@ -10,6 +10,15 @@ export default {
   intro: { html: 'Three buffer systems hold blood pH between 7.35 and 7.45. The kidneys excrete acid through the sodium-hydrogen exchange, and the lungs excrete carbon dioxide. When one system fails, the others compensate.', page: 62 },
   quick: [
     {
+      type: 'diagram',
+      id: 'acid-base-grid',
+      art: 'acidbase',
+      title: 'The four acid-base imbalances',
+      page: 63,
+      caption: 'Metabolic imbalances start with bicarbonate; respiratory imbalances start with carbonic acid.',
+      labels: { acidosis: 'Acidosis: pH below 7.35', alkalosis: 'Alkalosis: pH above 7.45', metabolic: 'Metabolic', respiratory: 'Respiratory', metAcid: `Primary ${HCO3} deficit`, metAcidText: 'Diabetic acidosis, renal failure, diarrhea', metAlk: `Primary ${HCO3} excess`, metAlkText: 'Excess alkali, vomiting, potassium ions', respAcid: `Primary ${H2CO3} excess`, respAcidText: 'Cardiac disease, lung damage, drowning', respAlk: `Primary ${H2CO3} deficit`, respAlkText: 'Fever, hysteria, anoxia, salicylate poisoning' }
+    },
+    {
       type: 'numbers',
       id: 'ph-limits',
       items: [

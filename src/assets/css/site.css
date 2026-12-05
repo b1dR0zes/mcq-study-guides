@@ -690,8 +690,8 @@ a.plain:hover { color: var(--accent-ink); text-decoration: underline; }
 .dg svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .dg-l { position: absolute; max-width: 30%; font-size: clamp(11px, 1.9vw, 14px); font-weight: 600; line-height: 1.25; color: var(--text); }
 .dg-l { transform: translate(0, -50%); }
-.dg-r { transform: translate(-100%, -50%); text-align: right; }
-.dg-c { transform: translate(-50%, -50%); text-align: center; max-width: 30%; }
+.dg-r { text-align: right; }
+.dg-c { text-align: center; max-width: none; }
 .dg-lead { stroke: var(--dg-line); stroke-width: 1.4; }
 .dg-dot { fill: var(--dg-line); }
 .dg-bone { fill: var(--dg-bone); }
@@ -742,3 +742,14 @@ a.plain:hover { color: var(--accent-ink); text-decoration: underline; }
 
 /* Anything marked hidden stays hidden, whatever display rule it has. */
 @media screen { [hidden] { display: none !important; } }
+.dg-axis { stroke: var(--dg-line); stroke-width: 1.6; }
+.dg-num { fill: var(--muted); font: 600 15px/1 var(--font); }
+.dg-warn { fill: var(--dg-pulp); stroke: var(--dg-line); stroke-width: 1.2; stroke-dasharray: 4 3; }
+/* X-ray film looks the same in both themes: dark film, grey soft tissue. */
+.dg-film { fill: #1c2127; stroke: var(--border-strong); stroke-width: 1.5; }
+.dg-soft { fill: #69727c; }
+.dg-lucent { fill: none; stroke: #0a0c0f; stroke-width: 24; stroke-linecap: round; }
+.dg-opaque { fill: none; stroke: #f5f7f9; stroke-width: 24; stroke-linecap: round; }
+/* Phones: keep drawings at a readable size and let them scroll sideways. */
+.dg-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+@media (max-width: 720px) { .dg-scroll .dg { min-width: 560px; } }

@@ -7,6 +7,15 @@ export default {
   intro: { html: 'Three words describe what an antimicrobial is used on. Four mechanisms describe how it acts: oxidation, halogenation, protein precipitation and astringent action.', page: 85 },
   quick: [
     {
+      type: 'diagram',
+      id: 'kill-modes',
+      art: 'kill',
+      title: 'How inorganic antimicrobials kill',
+      page: 85,
+      caption: 'Each mechanism damages microbial protein.',
+      labels: { ox: 'Oxidation', oxText: 'Peroxides, permanganates and halogens attack protein sulfhydryl groups; the agent is reduced', hal: 'Halogenation', halText: 'Hypochlorite swaps chlorine for hydrogen, wrecking protein shape', prec: 'Protein precipitation', precText: 'Most transition metal cations precipitate protein' }
+    },
+    {
       type: 'table',
       id: 'am-terms',
       title: 'Germicide, antiseptic, disinfectant',

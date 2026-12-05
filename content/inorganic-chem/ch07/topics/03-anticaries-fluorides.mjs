@@ -8,6 +8,15 @@ export default {
   intro: { html: 'Fluoride reaches the teeth from inside the body or from the surface. Water fluoridation is the easiest route. Sodium fluoride and stannous fluoride are the two official topical agents.', page: 97 },
   quick: [
     {
+      type: 'diagram',
+      id: 'fluoride-scale',
+      art: 'fluoride',
+      title: 'Fluoride levels to know',
+      page: 97,
+      caption: 'Toothpaste level from p. 95; water levels from p. 97. Log scale, so each step is ten times the last.',
+      labels: { paste: '1000–1500 ppm: adult toothpaste', water: '0.7–1 ppm: fluoridation target for water', fluorosis: 'Above 2 ppm in drinking water: fluorosis usually occurs' }
+    },
+    {
       type: 'numbers',
       id: 'fluoride-numbers',
       items: [

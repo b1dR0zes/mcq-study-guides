@@ -7,6 +7,15 @@ export default {
   intro: { html: 'The chapter sorts ions into essential, trace and nonessential. Iron comes first: most body iron is in hemoproteins or in storage and transport proteins. Its deficiency gives a classic anemia.', page: 41 },
   quick: [
     {
+      type: 'diagram',
+      id: 'iron-path',
+      art: 'iron',
+      title: 'Iron in the body',
+      page: 42,
+      caption: 'Most iron is absorbed while duodenal contents are still acidic, so ascorbic acid is given with iron supplements.',
+      labels: { absorb: 'Absorption', absorbText: 'Mostly in the duodenum', transport: 'Transport', transportText: 'Transferrin', store: 'Storage', storeText: 'Ferritin and hemosiderin, in liver, spleen and bone marrow', use: 'Hemoproteins', useText: 'Hemoglobin, myoglobin, cytochrome c, catalase, peroxidase' }
+    },
+    {
       type: 'table',
       id: 'ion-classes',
       title: 'Three classes of ions',

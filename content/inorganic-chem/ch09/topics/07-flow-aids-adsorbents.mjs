@@ -7,6 +7,15 @@ export default {
   intro: { html: 'In tableting, granules flow from a hopper into a die, are compressed and are ejected. Glidants, lubricants and anti-adhesives each smooth one step. Adsorbents keep products dry.', page: 121 },
   quick: [
     {
+      type: 'diagram',
+      id: 'excipient-jobs',
+      art: 'tablet',
+      title: 'Where each tablet excipient works',
+      page: 121,
+      caption: 'Hopper, die and punch, then the tablet breaking up. Disintegrants are on p. 119.',
+      labels: { glidant: 'Glidants: help granules flow from hopper to die', antiAdhesive: 'Anti-adhesives: stop picking and sticking', lubricant: 'Lubricants: cut die friction', disintegrant: 'Disintegrants: external ones promote disintegration, internal ones deaggregation' }
+    },
+    {
       type: 'flow',
       id: 'tablet-press-flow',
       title: 'Where each tableting aid acts',

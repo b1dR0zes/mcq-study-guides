@@ -7,6 +7,15 @@ export default {
   intro: { html: 'Contrast agents make organs stand out on a radiograph. Negative agents make structures more see-through; positive agents make them more opaque. Barium sulfate is the positive agent the book describes for the gut.', page: 131 },
   quick: [
     {
+      type: 'diagram',
+      id: 'contrast-drawing',
+      art: 'contrast',
+      title: 'Negative and positive contrast agents',
+      page: 131,
+      caption: 'Simplified radiograph.',
+      labels: { neg: 'Negative agents: air and other gases', negText: 'Make the structure more translucent', pos: 'Positive agents, such as barium sulfate', posText: 'Make the structure more opaque' }
+    },
+    {
       type: 'table',
       id: 'contrast-types',
       title: 'Negative vs positive contrast agents',
