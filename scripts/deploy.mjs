@@ -16,9 +16,13 @@ run('node build.mjs --check');
 run('node build.mjs');
 
 const id = `-c user.name="${name}" -c user.email="${email}"`;
+// Push with the GitHub CLI's login, so no credential window opens.
+const auth = '-c credential.helper= -c "credential.helper=!gh auth git-credential"';
 run('git init -q -b gh-pages', 'dist');
+run('git config core.longpaths true', 'dist');
+run('git config core.autocrlf false', 'dist');
 run('git add -A', 'dist');
 run(`git ${id} commit -q -m "Deploy from ${rev}"`, 'dist');
-run(`git push -q -f "${remote}" gh-pages`, 'dist');
+run(`git ${auth} push -q -f "${remote}" gh-pages`, 'dist');
 rmSync('dist/.git', { recursive: true, force: true });
 console.log('Deployed. GitHub Pages updates within a minute or two.');
