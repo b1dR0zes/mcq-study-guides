@@ -111,6 +111,8 @@ async function build() {
   await mkdir(DIST, { recursive: true });
   await cp(ASSETS, path.join(DIST, 'assets'), { recursive: true });
   await writeFile(path.join(DIST, '.nojekyll'), '');
+  const { searchIndex } = await import(pathToFileURL(path.join(ROOT, 'lib', 'search.mjs')).href + '?v=' + stamp);
+  await writeFile(path.join(DIST, 'assets', 'search.json'), JSON.stringify(searchIndex(site)));
 
   let count = 0;
   await write('', pages.homePage(site)), count++;

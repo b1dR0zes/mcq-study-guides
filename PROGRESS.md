@@ -89,3 +89,4 @@ All ten chapters built. Fidelity checker: 0 misses for Ch 3-7, 9, 10; Ch 1, 2, 8
 - Quiz rule (user request): every question is recall, a direct question on what the book says. No scenario stems. The build rejects any other kind.
 
 - Diagrams round 2 (9 more): group map (1.1), buffer action (2.4), iron in the body (3.1), acid-base grid (4.5), antacid balance (5.4), antimicrobial kill modes (6.3), fluoride scale (7.3), excipient jobs (9.7), contrast agents (10.6). Labels anchor by edge; drawings scroll sideways on phones (min 560px).
+- Search (header button, / or Ctrl+K; phone tab bar): build writes assets/search.json from lib/search.mjs (topics, key boxes, full-note parts, flashcards); src/assets/js/search.js loads it on first open. Phone tab bar: Chapters, Search, Quiz, Cards. Wide screens (1440/1800/2200px) scale type tokens and --measure.
