@@ -18,6 +18,13 @@
   var picks = Array.prototype.slice.call(document.querySelectorAll('#fc-chapters input'));
   var only = new URLSearchParams(location.search).get('ch');
   if (only && picks.some(function (p) { return p.value === only; })) picks.forEach(function (p) { p.checked = p.value === only; });
+  var shuffleOn = MCQ ? MCQ.store.get('cardsShuffle', false) : false;
+
+  // Fisher-Yates shuffle, in place.
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
 
   function state() { return MCQ ? MCQ.store.get('cards', {}) : {}; }
   function setState(s) { if (MCQ) MCQ.store.set('cards', s); }
@@ -28,6 +35,10 @@
 
   function stats() {
     var s = state(), now = Date.now(), due = 0, fresh = 0, learned = 0, soonest = Infinity;
+    var any = picks.some(function (p) { return p.checked; });
+    $('fc-all').textContent = picks.every(function (p) { return p.checked; }) ? 'Clear all' : 'Select all';
+    $('fc-start').disabled = !any;
+    if (!any) { $('fc-stats').textContent = 'Pick one or more chapters to start.'; return { due: 0, fresh: 0, soonest: Infinity }; }
     chosen().forEach(function (c) {
       var x = s[c.id];
       if (!x) fresh++;
@@ -48,8 +59,10 @@
     var s = state(), now = Date.now();
     var cs = chosen();
     var due = cs.filter(function (c) { return s[c.id] && s[c.id].d <= now; }).sort(function (a, b) { return s[a.id].d - s[b.id].d; });
-    var fresh = cs.filter(function (c) { return !s[c.id]; }).slice(0, NEW_PER_SESSION);
-    queue = due.concat(fresh);
+    var fresh = cs.filter(function (c) { return !s[c.id]; });
+    if (shuffleOn) shuffle(fresh);
+    queue = due.concat(fresh.slice(0, NEW_PER_SESSION));
+    if (shuffleOn) shuffle(queue);
     $('fc-start').hidden = true;
     show();
   }
@@ -105,7 +118,22 @@
   $('fc-flip').addEventListener('click', flip);
   $('fc-again').addEventListener('click', function () { grade(false); });
   $('fc-good').addEventListener('click', function () { grade(true); });
-  picks.forEach(function (p) { p.addEventListener('change', function () { queue = []; card = null; $('fc').hidden = true; $('fc-done').hidden = true; $('fc-start').hidden = false; stats(); }); });
+  function reset() { queue = []; card = null; $('fc').hidden = true; $('fc-done').hidden = true; $('fc-start').hidden = false; stats(); }
+  picks.forEach(function (p) { p.addEventListener('change', reset); });
+  $('fc-all').addEventListener('click', function () {
+    var all = picks.every(function (p) { return p.checked; });
+    picks.forEach(function (p) { p.checked = !all; });
+    reset();
+  });
+  function paintShuffle() { $('fc-shuffle').setAttribute('aria-pressed', String(shuffleOn)); }
+  $('fc-shuffle').addEventListener('click', function () {
+    shuffleOn = !shuffleOn;
+    if (MCQ) MCQ.store.set('cardsShuffle', shuffleOn);
+    paintShuffle();
+    // Mid-session: mix the cards still waiting, current card stays.
+    if (shuffleOn && queue.length) shuffle(queue);
+  });
+  paintShuffle();
   document.addEventListener('keydown', function (e) {
     if (!card || e.altKey || e.ctrlKey || e.metaKey || e.target.tagName === 'INPUT') return;
     if (e.key === ' ' && $('fc-back').hidden) { e.preventDefault(); flip(); }

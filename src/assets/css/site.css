@@ -753,3 +753,10 @@ a.plain:hover { color: var(--accent-ink); text-decoration: underline; }
 /* Phones: keep drawings at a readable size and let them scroll sideways. */
 .dg-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
 @media (max-width: 720px) { .dg-scroll .dg { min-width: 560px; } }
+/* Flashcard chapter bar: chips, then Select all and Shuffle. */
+.fc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 10px; }
+.cards .fc-bar .pick { margin-bottom: 0; }
+.fc-opts { display: flex; gap: 8px; }
+.fc-opts .btn { border: 1px solid var(--border-strong); border-radius: 999px; padding: 5px 14px; font-size: var(--fs-sm); }
+.fc-toggle[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
