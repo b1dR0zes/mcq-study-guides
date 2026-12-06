@@ -55,6 +55,7 @@ async function loadSite() {
     subject.chapters.sort((a, b) => a.number - b.number);
     subjects.push(subject);
   }
+  subjects.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
   return { subjects };
 }
 
@@ -79,6 +80,9 @@ function resolveLinks(dir, html, site) {
 let SITE;
 async function write(rel, html) {
   html = resolveLinks(rel, html, SITE);
+  // Image paths written "@root/assets/..." in content become relative to the page.
+  const up = path.posix.relative('/' + rel, '/');
+  html = html.replace(/"@root\//g, `"${up ? up + '/' : './'}`);
   const file = path.join(DIST, ...rel.split('/').filter(Boolean), 'index.html');
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, html);
@@ -116,7 +120,9 @@ async function build() {
 
   let count = 0;
   await write('', pages.homePage(site)), count++;
+  const { setSource } = await import(pathToFileURL(path.join(ROOT, 'lib', 'util.mjs')).href);
   for (const s of site.subjects) {
+    setSource(s);
     await write(s.slug, pages.subjectPage(site, s)), count++;
     await write(`${s.slug}/exam`, tools.examPage(site, s)), count++;
     await write(`${s.slug}/flashcards`, tools.flashcardsPage(site, s)), count++;
@@ -131,6 +137,7 @@ async function build() {
       }
     }
   }
+  setSource(null);
   if (linkErrors.length) {
     for (const e of new Set(linkErrors)) console.error('error:', e);
     throw new Error(`${linkErrors.length} broken cross-link(s).`);
@@ -141,7 +148,7 @@ async function build() {
 try {
   await build();
 } catch (e) {
-  console.error(e.message);
+  console.error(e.stack);
   if (!args.has('--watch')) process.exit(1);
 }
 

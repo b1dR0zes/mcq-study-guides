@@ -837,3 +837,62 @@ a.plain:hover { color: var(--accent-ink); text-decoration: underline; }
 @media (min-width: 1800px) { .side-closed .app.has-side { --fs: 21.5px; --fs-sm: 18px; --fs-xs: 15.5px; --h1: 48px; --h2: 30px; --h3: 22.5px; --measure: 1140px; } }
 @media (min-width: 2200px) { .side-closed .app.has-side { --fs: 23px; --fs-sm: 19px; --fs-xs: 16.5px; --h1: 52px; --h2: 32px; --h3: 24px; --measure: 1260px; } }
 @media print { .side-toggle { display: none !important; } }
+
+/* ---------- Botany drawings: plant colours (light and dark) ---------- */
+[data-theme="light"] {
+  --pl-leaf: #9fcca8; --pl-leaf-e: #4f8a5c; --pl-stem: #b7dbb1; --pl-root: #e8d2ad; --pl-root-e: #a8865a; --pl-soil: #f1e8da;
+  --pl-petal: #f2bfcd; --pl-petal-e: #c4798f; --pl-sepal: #86b892; --pl-anther: #e9bf55; --pl-ovary: #d3eacd; --pl-ovule: #e2a53a;
+  --pl-xylem: #a7c9e8; --pl-xylem-e: #4f7fae; --pl-phloem: #f5c897; --pl-phloem-e: #c47f3d; --pl-pith: #f7f0dc; --pl-cortex: #e4f1dd;
+  --pl-cork: #c19a70; --pl-cork-e: #8a6740; --pl-cam: #3f8f52; --pl-water: #3f86cf; --pl-fruit: #f6cc95; --pl-fruit-e: #c98a3f; --pl-seed: #d9b26a;
+}
+[data-theme="dark"] {
+  --pl-leaf: #3d6a47; --pl-leaf-e: #86bf93; --pl-stem: #3b5e3a; --pl-root: #5f4c31; --pl-root-e: #b39467; --pl-soil: #29241d;
+  --pl-petal: #7e4659; --pl-petal-e: #d295a9; --pl-sepal: #4b7a57; --pl-anther: #b48b2f; --pl-ovary: #2e4932; --pl-ovule: #c8913a;
+  --pl-xylem: #34597b; --pl-xylem-e: #86b2dc; --pl-phloem: #74502f; --pl-phloem-e: #d39b63; --pl-pith: #3a3527; --pl-cortex: #263a28;
+  --pl-cork: #6a4e33; --pl-cork-e: #b48c62; --pl-cam: #86cc97; --pl-water: #86bdf2; --pl-fruit: #7d5a33; --pl-fruit-e: #d6a15f; --pl-seed: #9c7f45;
+}
+.pl-leaf { fill: var(--pl-leaf); stroke: var(--pl-leaf-e); stroke-width: 1.5; }
+.pl-stem { fill: var(--pl-stem); stroke: var(--pl-leaf-e); stroke-width: 1.5; }
+.pl-stemline { fill: none; stroke: var(--pl-leaf-e); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.pl-root { fill: var(--pl-root); stroke: var(--pl-root-e); stroke-width: 1.5; }
+.pl-rootline { fill: none; stroke: var(--pl-root-e); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pl-hair { fill: none; stroke: var(--pl-root-e); stroke-width: 2; stroke-linecap: round; }
+.pl-soil { fill: var(--pl-soil); }
+.pl-petal { fill: var(--pl-petal); stroke: var(--pl-petal-e); stroke-width: 1.5; }
+.pl-sepal { fill: var(--pl-sepal); stroke: var(--pl-leaf-e); stroke-width: 1.5; }
+.pl-anther { fill: var(--pl-anther); stroke: var(--pl-root-e); stroke-width: 1.2; }
+.pl-fil { fill: none; stroke: var(--pl-anther); stroke-width: 3; stroke-linecap: round; }
+.pl-ovary { fill: var(--pl-ovary); stroke: var(--pl-leaf-e); stroke-width: 1.8; }
+.pl-ovule { fill: var(--pl-ovule); stroke: var(--pl-root-e); stroke-width: 1; }
+.pl-xylem { fill: var(--pl-xylem); stroke: var(--pl-xylem-e); stroke-width: 1.5; }
+.pl-phloem { fill: var(--pl-phloem); stroke: var(--pl-phloem-e); stroke-width: 1.5; }
+.pl-pith { fill: var(--pl-pith); stroke: var(--dg-line); stroke-width: 1.2; }
+.pl-cortex { fill: var(--pl-cortex); stroke: var(--pl-leaf-e); stroke-width: 1.5; }
+.pl-cork { fill: var(--pl-cork); stroke: var(--pl-cork-e); stroke-width: 1.5; }
+.pl-cam { fill: none; stroke: var(--pl-cam); stroke-width: 3; stroke-dasharray: 6 4; }
+.pl-ring { fill: none; stroke: var(--dg-line); stroke-width: 1.2; }
+.pl-endo { fill: none; stroke: var(--pl-root-e); stroke-width: 5; }
+.pl-strip { fill: none; stroke: var(--pl-cork-e); stroke-width: 6; }
+.pl-water { fill: none; stroke: var(--pl-water); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pl-water-d { fill: none; stroke: var(--pl-water); stroke-width: 3; stroke-dasharray: 2 6; stroke-linecap: round; }
+.pl-sugar { fill: none; stroke: var(--pl-phloem-e); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pl-whead { fill: var(--pl-water); } .pl-shead { fill: var(--pl-phloem-e); }
+.pl-fruit { fill: var(--pl-fruit); stroke: var(--pl-fruit-e); stroke-width: 1.6; }
+.pl-seed { fill: var(--pl-seed); stroke: var(--pl-root-e); stroke-width: 1.4; }
+.pl-out { fill: none; stroke: var(--dg-line); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pl-dash { fill: none; stroke: var(--dg-line); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.pl-num { fill: var(--text); font: 700 15px/1 var(--font); text-anchor: middle; dominant-baseline: central; }
+.pl-tag { fill: var(--muted); font: 600 13px/1 var(--font); text-anchor: middle; }
+.pl-bg { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.fgrid-lg .fsvg { max-width: 118px; }
+.fgrid-lg .g { font-weight: 650; }
+
+/* ---------- Photos (real images, only where a plant must be recognized) ---------- */
+.ph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; margin-top: 6px; }
+.ph { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.ph img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2, var(--surface)); }
+.ph figcaption { font-size: .86em; line-height: 1.35; display: flex; flex-direction: column; }
+.ph figcaption i { color: var(--muted); }
+.ph figcaption span { color: var(--muted); font-size: .94em; }
+@media (max-width: 520px) { .ph-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media print { .ph-grid { grid-template-columns: repeat(4, 1fr); } }
