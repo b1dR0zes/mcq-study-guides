@@ -380,5 +380,23 @@
     return { play: play };
   })();
 
+  /* ---------- Desktop: hide or show the chapter menu (remembered) ---------- */
+  var sideToggle = document.getElementById('side-toggle');
+  if (sideToggle) {
+    var paintSide = function () {
+      var closed = document.documentElement.classList.contains('side-closed');
+      var label = closed ? 'Show chapter menu' : 'Hide chapter menu';
+      sideToggle.setAttribute('aria-expanded', String(!closed));
+      sideToggle.setAttribute('aria-label', label);
+      sideToggle.title = label;
+    };
+    sideToggle.addEventListener('click', function () {
+      var closed = document.documentElement.classList.toggle('side-closed');
+      try { localStorage.setItem('mcq:v1:sideClosed', closed ? '1' : '0'); } catch (e) { /* ignore */ }
+      paintSide();
+    });
+    paintSide();
+  }
+
   window.MCQ = { sfx: sfx, store: store, statusOf: statusOf, labels: LABELS, paintStatus: paintStatus };
 })();
