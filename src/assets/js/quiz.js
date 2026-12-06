@@ -23,6 +23,16 @@
   var optsEl = $('opts');
   var liveEl = $('q-live');
   var nextBtn = $('next-btn');
+  var quizEl = $('quiz');
+  var headEl = $('quiz-h');
+  var setupTitle = headEl ? headEl.textContent : '';
+  var MODE_NAMES = { practice: 'Practice', timed: 'Timed exam', mistakes: 'Mistake review', streak: 'Streak' };
+  /* Bring the quiz top into view after Start, Next and Finish, so on a phone the question is never left half off screen. */
+  function toTop() {
+    var head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 60;
+    var y = quizEl.getBoundingClientRect().top;
+    if (y < head || y > window.innerHeight * 0.35) window.scrollTo(0, window.scrollY + y - head - 12);
+  }
   var countEl = $('q-count');
   var scoreEl = $('q-score');
   var barEl = $('q-bar');
@@ -90,6 +100,8 @@
     if (setup) setup.hidden = true;
     results.hidden = true;
     run.hidden = false;
+    if (setup && headEl) headEl.textContent = MODE_NAMES[mode] || setupTitle;
+    quizEl.classList.add('running');
     clearInterval(timer);
     if (mode === 'timed') {
       deadline = Date.now() + total * SECONDS_PER_Q * 1000;
@@ -97,6 +109,7 @@
       setTimeout(tick);
     }
     nextQuestion(true);
+    if (setup) { toTop(); textEl.focus({ preventScroll: true }); }
     return true;
   }
 
@@ -145,7 +158,7 @@
     var last = mode === 'timed' || mode === 'practice' ? queue.length === 0 : false;
     nextBtn.querySelector('span').textContent = mode === 'timed' ? (last ? 'Finish exam' : 'Next question') : last ? 'See results' : 'Next question';
     progress();
-    if (!first) textEl.focus();
+    if (!first) { toTop(); textEl.focus({ preventScroll: true }); }
   }
 
   function choose(i) {
@@ -236,6 +249,7 @@
     if (mode === 'timed' && reason === 'time' && pending >= 0 && !answered) commit(pending);
     run.hidden = true;
     results.hidden = false;
+    quizEl.classList.remove('running');
     sfx('finish');
     var n = log.length;
     var unanswered = mode === 'timed' ? total - n : 0;
@@ -285,13 +299,14 @@
       review.hidden = true;
       review.innerHTML = '';
     }
-    $('res-score').focus();
+    toTop();
+    $('res-score').focus({ preventScroll: true });
   }
 
   optsEl.addEventListener('click', function (e) { var b = e.target.closest('.opt'); if (b) choose(Number(b.dataset.i)); });
   nextBtn.addEventListener('click', next);
   $('again-btn').addEventListener('click', function () {
-    if (setup) { results.hidden = true; setup.hidden = false; msg(''); setup.querySelector('input').focus(); }
+    if (setup) { results.hidden = true; setup.hidden = false; msg(''); if (headEl) headEl.textContent = setupTitle; toTop(); setup.querySelector('input').focus({ preventScroll: true }); }
     else start({ mode: 'practice' });
   });
   document.addEventListener('keydown', function (e) {

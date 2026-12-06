@@ -433,8 +433,11 @@ table.t { font-variant-numeric: tabular-nums; }
   transition: border-color .15s ease, background-color .15s ease, transform .12s ease; line-height: 1.5;
 }
 [data-theme="dark"] .opt { background: var(--surface); }
-.opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
-.opt:hover:not(:disabled) .key { border-color: var(--accent); color: var(--accent-ink); }
+/* Hover only where a real pointer hovers; on phones a tapped spot would keep the next question's option lit. */
+@media (hover: hover) {
+  .opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .opt:hover:not(:disabled) .key { border-color: var(--accent); color: var(--accent-ink); }
+}
 .opt:active:not(:disabled) { transform: scale(.99); }
 .opt .key { transition: border-color .15s ease, color .15s ease, background-color .15s ease; }
 .opt:disabled { cursor: default; color: var(--text); }
@@ -497,6 +500,9 @@ table.t { font-variant-numeric: tabular-nums; }
   .flow li:not(:last-child)::after { right: auto; left: 24px; top: auto; bottom: -14px; transform: rotate(135deg); margin: 0; }
   .kbd-hint { display: none; }
   .q-foot .btn-primary { flex: 1; }
+  /* Phone quiz: no greyed Next before an answer; after one, Next stays pinned above the tab bar so long explanations never hide it. */
+  #q-run .q-foot:has(#next-btn:disabled) { display: none; }
+  #q-run .q-foot { position: sticky; bottom: calc(58px + env(safe-area-inset-bottom)); z-index: 5; margin-top: 18px; padding: 12px 0; background: var(--bg); }
   .opt { padding: 14px; gap: 6px 12px; }
   /* Tables reflow into labelled rows */
   table.t-stack thead { display: none; }
