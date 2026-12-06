@@ -67,7 +67,7 @@ export default {
       type: 'watch',
       id: 'watch-out',
       items: [
-        { html: 'Root tubers <b>lack nodes, internodes and eyes</b>. Stem tubers such as potato have eyes (see 2.3).', page: 46 },
+        { html: 'Root tubers <b>lack nodes, internodes and eyes</b>. Stem tubers such as potato have eyes (see <a href="@ch02/modified-stems#stem-mod-table">2.3</a>).', page: 46 },
         { html: 'Two modifications serve <b>gas exchange</b>: aerial roots and pneumatophores.', page: [47, 49] },
         { html: 'Prop roots and adventitious roots share the same listed job: <b>stabilizing the plant</b>.', page: [48, 50] }
       ]
