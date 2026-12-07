@@ -24,7 +24,7 @@ export default {
     {
       type: 'flow',
       id: 'ancient',
-      title: 'Ancient world (moments 1–8)',
+      title: 'Ancient world',
       page: 'hist:2-9',
       steps: [
         { title: 'Before history', text: 'Healing with what nature gave: cool water, a leaf, dirt, mud' },
@@ -40,7 +40,7 @@ export default {
     {
       type: 'flow',
       id: 'medieval',
-      title: 'Rome to the Renaissance (moments 9–15)',
+      title: 'Rome to the Renaissance',
       page: 'hist:10-16',
       steps: [
         { title: 'Galen, 130–200 AD', text: 'Practiced and taught pharmacy and medicine in Rome; galenicals; cold cream formula; his principles ruled for 1,500 years' },
@@ -63,7 +63,7 @@ export default {
         ['Louis Hébert, 1605', 'Apothecary to New France'],
         ['John Winthrop, about 1640', 'The governor who healed the sick'],
         ['Marshall Apothecary, Philadelphia, 1729', 'Elizabeth Marshall, America’s first woman pharmacist'],
-        ['Pennsylvania Hospital, 1751', 'First hospital in colonial America; hospital pharmacy 1752 (Jonathan Roberts; John Morgan)'],
+        ['Philadelphia, 1751', 'First hospital in colonial America (Pennsylvania); first hospital pharmacy 1752 (Jonathan Roberts; John Morgan)'],
         ['Scheele', 'Discovered oxygen, chlorine, glycerin and more'],
         ['Andrew Craigie, 1777', 'First Apothecary General'],
         ['Sertürner, 1816', 'Morphine; the alkaloids'],
@@ -103,7 +103,7 @@ export default {
       groups: [
         ['Ancient', [['Before history; Babylonia; Shen Nung; Papyrus Ebers; Theophrastus; Mithridates VI; terra sigillata; Dioscorides.', 'hist:2-9']]],
         ['Rome to Renaissance', [['Galen; Damian and Cosmas; monastic pharmacy; Baghdad shops; Avicenna; separation of pharmacy and medicine (about 1240); Nuovo Receptario (1498).', 'hist:10-16']]],
-        ['1600s–1800s', [['London apothecaries 1617; Hébert; Winthrop; Marshall; Pennsylvania Hospital; Scheele; Craigie; Sertürner; Caventou and Pelletier; Philadelphia College 1821; Shakers; APhA 1852; Paris 1867; Procter; Prescott; USP; standardization; Rusby.', 'hist:17-34']]],
+        ['1600s–1800s', [['London apothecaries 1617; Hébert; Winthrop; Marshall; first colonial hospital; Scheele; Craigie; Sertürner; Caventou and Pelletier; Philadelphia College 1821; Shakers; APhA 1852; Paris 1867; Procter; Prescott; USP; standardization; Rusby.', 'hist:17-34']]],
         ['Modern', [['Limousin; biologicals; Fourneau; research (antipyrine 1883); manufacturing; antibiotics; pharmacy today.', 'hist:35-41']]]
       ]
     },
