@@ -1,5 +1,8 @@
 /* Chapter 1 = Exercises 6–9, qualitative analysis of anion Groups I–IV.
  * Untagged numbers are exercise numbers; tagged values ('nine:10') are slide pages of that exercise's report. */
+/* Formula with its name beside it, styled like the names added at build time. */
+const fx = (f, n) => `${f} <span class="fx-n">(${n})</span>`;
+
 export default {
   number: 1,
   title: 'Anion analysis: Exercises 6–9',
@@ -14,73 +17,66 @@ export default {
   overview: {
     id: 'group-map',
     title: 'Group map: memorize the groupings',
-    intro: 'Learn it in this order: the 4 group nicknames, then the count per group (<b>5 · 2 · 4 · 4</b>), then the members. Use <b>Hide answers</b> on the drill table to test yourself.',
+    intro: 'Learn it in 3 steps: the group nicknames, the count per group (<b>5 · 2 · 4 · 4</b>), then the members. Use <b>Hide answers</b> on the drill to test yourself.',
     blocks: [
       {
-        type: 'chips',
+        type: 'table',
         id: 'groups-at-a-glance',
-        title: 'The 4 anion groups at a glance',
-        icon: 'layers',
-        groups: [
-          { label: '<b>Group I</b> · 5 anions · Ex 6 · no other name given', filled: true, chips: [
-            { html: 'CO₃²⁻', note: 'carbonate' }, { html: 'CrO₄²⁻', note: 'chromate' }, { html: 'SO₃²⁻', note: 'sulfite' },
-            { html: 'C₂O₄²⁻', note: 'oxalate' }, { html: 'S²⁻', note: 'sulfide' }] },
-          { label: '<b>Group II</b> · 2 anions · Ex 7 · concentrated sulfuric acid group (acid radicals)', filled: true, chips: [
-            { html: 'SO₄²⁻', note: 'sulfate' }, { html: 'PO₄³⁻', note: 'phosphate' }] },
-          { label: '<b>Group III</b> · 4 anions · Ex 8 · silver group', filled: true, chips: [
-            { html: 'Cl⁻', note: 'chloride' }, { html: 'Br⁻', note: 'bromide' }, { html: 'I⁻', note: 'iodide' }, { html: 'SCN⁻', note: 'thiocyanate' }] },
-          { label: '<b>Group IV</b> · 4 anions · Ex 9 · soluble or independent group', filled: true, chips: [
-            { html: 'NO₃⁻', note: 'nitrate' }, { html: 'NO₂⁻', note: 'nitrite' }, { html: 'ClO₃⁻', note: 'chlorate' }, { html: 'CH₃COO⁻', note: 'acetate' }] }
+        title: 'The 4 anion groups',
+        columns: [{ label: 'Group' }, { label: 'Also called' }, { label: 'Members' }],
+        rows: [
+          ['Group I (5)', 'No other name given', [fx('CO₃²⁻', 'carbonate'), fx('CrO₄²⁻', 'chromate'), fx('SO₃²⁻', 'sulfite'), fx('C₂O₄²⁻', 'oxalate'), fx('S²⁻', 'sulfide')].join('<br>')],
+          ['Group II (2)', 'Concentrated sulfuric acid group (acid radicals)', [fx('SO₄²⁻', 'sulfate'), fx('PO₄³⁻', 'phosphate')].join('<br>')],
+          ['Group III (4)', 'Silver group', [fx('Cl⁻', 'chloride'), fx('Br⁻', 'bromide'), fx('I⁻', 'iodide'), fx('SCN⁻', 'thiocyanate')].join('<br>')],
+          ['Group IV (4)', 'Soluble group or independent group', [fx('NO₃⁻', 'nitrate'), fx('NO₂⁻', 'nitrite'), fx('ClO₃⁻', 'chlorate'), fx('CH₃COO⁻', 'acetate')].join('<br>')]
         ],
-        notes: [
-          { html: 'Members: Ex. 6 p. 3, Ex. 7 p. 2, Ex. 8 p. 2, Ex. 9 p. 3. The Exercise 6 report gives Group I no other name.', muted: true }
-        ]
+        caption: 'Members and names: Ex. 6 p. 3, Ex. 7 p. 2, Ex. 8 p. 2, Ex. 9 p. 3. The Exercise 6 report gives Group I no other name.'
       },
       {
         type: 'hook',
         id: 'group-mnemonics',
         title: 'Mnemonics for the members',
         items: [
-          '<b>Group I</b>, “<b>C</b>ool <b>C</b>ats <b>S</b>ip <b>O</b>range <b>S</b>oda”: <b>C</b>arbonate, <b>C</b>hromate, <b>S</b>ulfite, <b>O</b>xalate, <b>S</b>ulfide.',
-          '<b>Group II</b>, the sulfuric acid group, is the <b>S</b>ulfuric <b>P</b>air: <b>S</b>ulfate and <b>P</b>hosphate, the two “-ates” with non-volatile parent acids (H₂SO₄, H₃PO₄).',
-          '<b>Group III</b>, the silver group, “<b>C</b>ool <b>B</b>rides <b>I</b>n <b>S</b>ilver”: <b>C</b>l⁻, <b>B</b>r⁻, <b>I</b>⁻, <b>S</b>CN⁻. Three halides plus thiocyanate, all with insoluble silver salts.',
-          '<b>Group IV</b>, the independent group, “<b>N</b>ate and <b>N</b>ita <b>C</b>hill <b>A</b>lone”: <b>N</b>itrate, <b>N</b>itrite, <b>C</b>hlorate, <b>A</b>cetate. “Alone” = independent; they never precipitate.',
-          'Group reagent ladder: <b>II = barium</b>, <b>III = silver</b>, <b>IV = nothing precipitates</b>. Count: <b>5 · 2 · 4 · 4</b> = 15 anions.'
+          '<b>Group I</b>: “<b>C</b>ool <b>C</b>ats <b>S</b>ip <b>O</b>range <b>S</b>oda” = carbonate, chromate, sulfite, oxalate, sulfide.',
+          '<b>Group II</b>: the “<b>S</b>ulfuric <b>P</b>air” = sulfate and phosphate.',
+          '<b>Group III</b>: “<b>C</b>ool <b>B</b>rides <b>I</b>n <b>S</b>ilver” = chloride, bromide, iodide, SCN (thiocyanate).',
+          '<b>Group IV</b>: “<b>N</b>ate and <b>N</b>ita <b>C</b>hill <b>A</b>lone” = nitrate, nitrite, chlorate, acetate. “Alone” = independent.',
+          'Group reagents: <b>II = barium</b>, <b>III = silver</b>, <b>IV = nothing precipitates</b>.'
         ]
       },
       {
         type: 'table',
         id: 'group-identity',
-        title: 'What makes each group a group',
-        columns: [{ label: 'Group' }, { label: 'Other name', recall: true }, { label: 'How they are told apart', recall: true }, { label: 'Report', cls: 'pgc' }],
+        title: 'How each group is recognized',
+        columns: [{ label: 'Group' }, { label: 'Recognized by', recall: true }, { label: 'Report', cls: 'pgc' }],
         rows: [
-          ['Group I', 'None given', 'Each reacts with specific reagents to give a characteristic precipitate, gas or colour change', 'Ex. 6 p. 3'],
-          ['Group II', 'Concentrated sulfuric acid group (acid radicals)', 'Barium salts insoluble in neutral or basic media; parent acids non-volatile and polyprotic', 'Ex. 7 pp. 2, 8'],
-          ['Group III', 'Silver group', 'Insoluble silver salts, and how readily they are oxidized or reduced', 'Ex. 8 p. 2'],
-          ['Group IV', 'Soluble group or independent group', 'Very water-soluble, no precipitates; told apart by behaviour with acids', 'Ex. 9 pp. 3–4']
+          ['Group I', 'Each anion reacts with its own reagent: a precipitate, a gas or a colour change', 'Ex. 6 p. 3'],
+          ['Group II', 'Barium salts insoluble in neutral or basic media; parent acids non-volatile and polyprotic', 'Ex. 7 pp. 2, 8'],
+          ['Group III', 'Insoluble silver salts; how readily they are oxidized or reduced', 'Ex. 8 p. 2'],
+          ['Group IV', 'Very water-soluble, never precipitate; told apart by how they react with acids', 'Ex. 9 pp. 3–4']
         ]
       },
       {
         type: 'table',
         id: 'which-group-drill',
-        title: 'Drill: name the group (look-alikes side by side)',
-        columns: [{ label: 'Anion' }, { label: 'Group', recall: true }, { label: 'Tell it apart', recall: true }],
+        title: 'Drill: which group? (look-alikes side by side)',
+        columns: [{ label: 'Anion' }, { label: 'Group', recall: true }],
         rows: [
-          ['Sulfide, S²⁻', 'I', 'Sulf<b>ide</b> and sulf<b>ite</b> are both Group I'],
-          ['Sulfite, SO₃²⁻', 'I', 'Sulf<b>ite</b> (3 O) is Group I'],
-          ['Sulfate, SO₄²⁻', 'II', 'Sulf<b>ate</b> (4 O) moves up to Group II'],
-          ['Phosphate, PO₄³⁻', 'II', 'Sulfate’s only partner in Group II'],
-          ['Carbonate, CO₃²⁻', 'I', 'First of the five'],
-          ['Oxalate, C₂O₄²⁻', 'I', 'The “Orange” in Cool Cats Sip Orange Soda'],
-          ['Chromate, CrO₄²⁻', 'I', 'Chr<b>om</b>ate is Group I'],
-          ['Chlorate, ClO₃⁻', 'IV', 'Chl<b>or</b>ate is Group IV'],
-          ['Chloride, Cl⁻', 'III', 'Plain halide = silver group'],
-          ['Bromide, Br⁻', 'III', 'Plain halide = silver group'],
-          ['Iodide, I⁻', 'III', 'Plain halide = silver group'],
-          ['Thiocyanate, SCN⁻', 'III', 'The one non-halide in the silver group'],
-          ['Nitrate, NO₃⁻', 'IV', 'Both nitrogen anions are Group IV'],
-          ['Nitrite, NO₂⁻', 'IV', 'Both nitrogen anions are Group IV'],
-          ['Acetate, CH₃COO⁻', 'IV', 'The <b>A</b> in Nate and Nita Chill Alone']
+          [fx('S²⁻', 'sulfide'), 'I'],
+          [fx('SO₃²⁻', 'sulfite'), 'I'],
+          [fx('SO₄²⁻', 'sulfate'), 'II'],
+          [fx('PO₄³⁻', 'phosphate'), 'II'],
+          [fx('CO₃²⁻', 'carbonate'), 'I'],
+          [fx('C₂O₄²⁻', 'oxalate'), 'I'],
+          [fx('CrO₄²⁻', 'chromate'), 'I'],
+          [fx('ClO₃⁻', 'chlorate'), 'IV'],
+          [fx('Cl⁻', 'chloride'), 'III'],
+          [fx('Br⁻', 'bromide'), 'III'],
+          [fx('I⁻', 'iodide'), 'III'],
+          [fx('SCN⁻', 'thiocyanate'), 'III'],
+          [fx('NO₃⁻', 'nitrate'), 'IV'],
+          [fx('NO₂⁻', 'nitrite'), 'IV'],
+          [fx('CH₃COO⁻', 'acetate'), 'IV']
         ]
       },
       {
@@ -88,10 +84,10 @@ export default {
         id: 'group-traps',
         title: 'Common mix-ups',
         items: [
-          { html: '<b>Sulfite</b> and <b>sulfide</b> are Group I; <b>sulfate</b> is Group II.', page: 'six:3' },
-          { html: '<b>Chromate</b> (CrO₄²⁻) is Group I; <b>chlorate</b> (ClO₃⁻) is Group IV.', page: 'nine:3' },
-          { html: '<b>Chloride</b> is Group III, the silver group; <b>chlorate</b> is Group IV.', page: 'eight:2' },
-          { html: '<b>Nitrate and nitrite</b> are both Group IV; the brown ring test is for nitrate, not nitrite.', page: 'nine:14' }
+          { html: 'Sulf<b>ite</b> and sulf<b>ide</b> are Group I. Sulf<b>ate</b> is Group II.', page: 'six:3' },
+          { html: 'Chr<b>om</b>ate is Group I. Chl<b>or</b>ate is Group IV.', page: 'nine:3' },
+          { html: 'Chl<b>oride</b> is Group III (silver). Chl<b>orate</b> is Group IV.', page: 'eight:2' },
+          { html: 'Nitr<b>ate</b> and nitr<b>ite</b> are both Group IV. The brown ring test is for nitrate, not nitrite.', page: 'nine:14' }
         ]
       }
     ]

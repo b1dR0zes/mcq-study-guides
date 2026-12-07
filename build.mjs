@@ -113,6 +113,10 @@ async function build() {
     return;
   }
 
+  // Chemistry subjects: put each formula's name beside it (after validation, so checks see the source text).
+  const { annotateSite } = await import(pathToFileURL(path.join(ROOT, 'lib', 'formulas.mjs')).href + '?v=' + stamp);
+  annotateSite(site);
+
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
   await cp(ASSETS, path.join(DIST, 'assets'), { recursive: true });

@@ -940,3 +940,7 @@ a.plain:hover { color: var(--accent-ink); text-decoration: underline; }
 .pl-epi { fill: none; stroke: var(--pl-leaf-e); stroke-width: 5; }
 :root, [data-theme="light"] { --pl-fiber: #9b86b8; --pl-fiber-e: #6c5690; }
 [data-theme="dark"] { --pl-fiber: #5b4a78; --pl-fiber-e: #b6a3d6; }
+
+/* Formula names: "CO₃²⁻ (carbonate)". The name is quieter than the formula. */
+.fx-n { color: var(--muted); font-weight: 400; font-style: normal; }
+b .fx-n, strong .fx-n, th .fx-n { font-weight: 400; }
