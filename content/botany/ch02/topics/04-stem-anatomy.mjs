@@ -27,6 +27,25 @@ export default {
     },
     {
       type: 'diagram',
+      id: 'herb-stem',
+      art: 'herbstem',
+      title: 'Inside a non-woody eudicot stem',
+      page: 25,
+      caption: 'Simplified drawing based on the slide 25 eudicot cross-section: primary tissues only, with no cork and no wood. Purple caps: sclerenchyma (fiber cells); orange: phloem; blue: xylem.',
+      labels: {
+        epi: '<b>Epidermis</b> (dermal tissue)',
+        cortex: '<b>Cortex</b>: ground tissue toward the outside',
+        fib: '<b>Sclerenchyma</b> (fiber cells)',
+        phl: '<b>Phloem</b>',
+        xyl: '<b>Xylem</b>',
+        pith: '<b>Pith</b>: ground tissue toward the inside',
+        bundle: '<b>Vascular bundle</b>',
+        ground: 'Ground tissue connecting pith to cortex'
+      },
+      order: ['epi', 'cortex', 'fib', 'phl', 'xyl', 'pith']
+    },
+    {
+      type: 'diagram',
       id: 'bundle-zoom',
       art: 'bundle',
       title: 'One vascular bundle, close up',
@@ -144,6 +163,7 @@ export default {
   questions: [
     ['bot2-an-ring', 'r', 24, 'How are vascular bundles arranged in a typical eudicot stem?', ['In a ring', 'The ring splits ground tissue into cortex and pith (slides 24, 28).'], ['Scattered throughout the ground tissue', 'That is the monocot stem (slide 29).'], ['As a central cross', 'That is the dicot root xylem (Roots slide 41).'], ['Only in the cortex', 'They form a ring between cortex and pith (slide 24).']],
     ['bot2-an-mono', 'r', 24, 'What is true of the ground tissue in a monocot stem?', ['It is not partitioned into pith and cortex', 'Bundles are scattered through it (slide 24).'], ['It forms a large pith only', 'The slide says it is not partitioned (slide 24).'], ['It is replaced by cork', 'The slide says it is not partitioned (slide 24).'], ['It forms a ring of bundles', 'A ring is the eudicot pattern (slide 24).']],
+    ['bot2-an-herb-order', 'r', 25, 'In the slide 25 eudicot stem, going from the outside in, which order is correct?', ['Epidermis, cortex, vascular bundles, pith', 'Cortex is ground tissue toward the outside; pith toward the inside (slide 25).'], ['Epidermis, pith, vascular bundles, cortex', 'Pith is toward the inside (slide 25).'], ['Cortex, epidermis, pith, vascular bundles', 'Epidermis is the outer dermal tissue (slide 25).'], ['Cork, cortex, wood, pith', 'Cork and wood come with secondary growth (slides 34, 41).']],
     ['bot2-an-pith', 'r', 24, 'In a eudicot stem, what is the ground tissue toward the inside called?', ['Pith', 'Inside is pith; outside is cortex (slide 24).'], ['Cortex', 'Cortex is the ground tissue toward the outside (slide 24).'], ['Epidermis', 'Epidermis is dermal tissue (slide 25).'], ['Periderm', 'Periderm forms in secondary growth (slide 37).']],
     ['bot2-an-hollow', 'r', 28, 'Why does a buttercup stem become hollow with age?', ['Cells in its center die', 'This is in the buttercup caption (slide 28).'], ['The xylem dissolves', 'The caption says center cells die (slide 28).'], ['Its bundles move outward', 'The caption says center cells die (slide 28).'], ['It loses its epidermis', 'The caption says center cells die (slide 28).']],
     ['bot2-an-sieve', 'r', 30, 'Which statement about sieve tube elements is on the slides?', ['They are alive but lack a nucleus', 'This is on the xylem vs phloem chart (slide 30).'], ['They are dead at maturity', 'The chart marks them alive (slide 30).'], ['They carry water upward only', 'That is xylem vessels and tracheids (slide 30).'], ['They give structural support only', 'Fibers give structural support (slide 30).']],

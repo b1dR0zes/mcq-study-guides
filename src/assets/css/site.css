@@ -931,3 +931,10 @@ a.plain:hover { color: var(--accent-ink); text-decoration: underline; }
 .recall-on .dg-order .rc:not(.shown) { display: inline-block; min-width: 4em; }
 .pl-gring { fill: none; stroke: var(--pl-xylem-e); stroke-width: 1.8; }
 .pl-ray { stroke: var(--pl-xylem-e); stroke-width: 1; opacity: .55; }
+/* Primary vs secondary tissues (young woody stem), sclerenchyma fibers and the epidermis line (non-woody stem). */
+.pl-phloem1 { fill: var(--pl-phloem-e); stroke: var(--pl-phloem-e); stroke-width: 1.2; }
+.pl-xylem1 { fill: var(--pl-xylem-e); stroke: var(--pl-xylem-e); stroke-width: 1.2; }
+.pl-fiber { fill: var(--pl-fiber); stroke: var(--pl-fiber-e); stroke-width: 1.2; }
+.pl-epi { fill: none; stroke: var(--pl-leaf-e); stroke-width: 5; }
+:root, [data-theme="light"] { --pl-fiber: #9b86b8; --pl-fiber-e: #6c5690; }
+[data-theme="dark"] { --pl-fiber: #5b4a78; --pl-fiber-e: #b6a3d6; }

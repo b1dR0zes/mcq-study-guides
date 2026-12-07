@@ -1,4 +1,4 @@
-/* 2.5 Secondary growth in woody stems. Source: Stems slides 34–37, 39 (periderm layers chart), 41 (Tilia stem); Fruits slide 90 (what is absent after 3 years). */
+/* 2.5 Secondary growth in woody stems. Source: Stems slides 34 (young stem in secondary growth: layer labels and bark bracket), 35–37, 39 (periderm layers chart), 41 (Tilia stem); Fruits slide 90 (what is present after 1 year and after 3 years). */
 export default {
   slug: 'secondary-growth',
   number: '2.5',
@@ -6,6 +6,27 @@ export default {
   pages: [34, 41],
   intro: { html: 'Woody stems grow <b>wider</b> with two cambiums. The <b>vascular cambium</b> makes secondary xylem (wood) inside and secondary phloem outside. The <b>cork cambium</b> makes the periderm: cork outward, phelloderm inward.', page: [34, 39] },
   quick: [
+    {
+      type: 'diagram',
+      id: 'young-woody',
+      art: 'woodyyoung',
+      title: 'A young woody stem: secondary growth begins',
+      page: 34,
+      caption: 'Simplified drawing based on the slide 34 figure (b. Secondary growth). Orange: phloem; blue: xylem. In each colour, the band farther from the vascular cambium is the primary tissue. Pith from Fruits slide 90 (present after 1 year in dicots).',
+      labels: {
+        cork: '<b>Cork</b>',
+        cc: '<b>Cork cambium</b>',
+        cortex: '<b>Cortex</b>: still present',
+        pp: '<b>Primary phloem</b>: still present',
+        sp: '<b>Secondary phloem</b>',
+        vc: '<b>Vascular cambium</b>',
+        sx: '<b>Secondary xylem</b>',
+        px: '<b>Primary xylem</b>',
+        pith: '<b>Pith</b>',
+        ray: '<b>Ray</b>'
+      },
+      order: ['cork', 'cc', 'cortex', 'pp', 'sp', 'vc', 'sx', 'px', 'pith']
+    },
     {
       type: 'diagram',
       id: 'woody-stem',
@@ -58,15 +79,18 @@ export default {
     {
       type: 'table',
       id: 'after-three',
-      title: 'What is gone after 3 years of secondary growth',
+      title: 'Young vs three-year-old woody stem',
       page: 'fruits:90',
-      columns: [{ label: 'Structure' }, { label: 'After 3 years', recall: true }],
+      columns: [{ label: 'Structure' }, { label: 'After 1 year', recall: true }, { label: 'After 3 years', recall: true }],
       rows: [
-        ['Epidermis', 'Absent: replaced by periderm'],
-        ['Cortex', 'Absent: replaced by periderm'],
-        ['Primary phloem', 'Absent: replaced by periderm'],
-        ['Cork, secondary phloem, secondary xylem, xylem ray', 'Present (secondary growth, after 1 and after 3 years)']
-      ]
+        ['Epidermis', 'Present', 'Absent: replaced by periderm'],
+        ['Cortex', 'Present', 'Absent: replaced by periderm'],
+        ['Primary phloem', 'Present', 'Absent: replaced by periderm'],
+        ['Primary xylem', 'Present', 'Not listed on the slide'],
+        ['Pith (if dicots)', 'Present', 'Not listed on the slide'],
+        ['Cork, secondary phloem, secondary xylem, xylem ray', 'Present', 'Present']
+      ],
+      caption: 'Compare the two drawings above: the young stem still has cortex and primary phloem between the cork and the secondary phloem.'
     },
     {
       type: 'hook',
@@ -78,7 +102,9 @@ export default {
       items: [
         { html: 'Vascular cambium sits <b>between</b> primary xylem and primary phloem; it puts xylem <b>inside</b>.', page: [34, 35] },
         { html: 'Cork is <b>dead</b>; cork cambium and phelloderm are <b>living</b>.', page: 39 },
-        { html: 'Old secondary phloem is crushed and becomes part of the <b>bark</b> or sloughs off.', page: 36 }
+        { html: 'Old secondary phloem is crushed and becomes part of the <b>bark</b> or sloughs off.', page: 36 },
+        { html: 'Primary vs secondary: <b>primary phloem</b> sits <b>outside</b> the secondary phloem; <b>primary xylem</b> sits <b>inside</b> the secondary xylem. The vascular cambium is between the two secondary tissues.', page: 34 },
+        { html: 'On slide 34 the <b>bark</b> bracket spans the layers outside the vascular cambium (1–5 on the young stem).', page: 34 }
       ]
     }
   ],
@@ -146,6 +172,8 @@ export default {
     ['bot2-sg-direction', 'r', 39, 'In which directions does the cork cambium produce cells?', ['Cork outward and phelloderm inward', 'Single-layer origin with dual-direction production (slide 39).'], ['Cork inward and phelloderm outward', 'It is the other way round (slide 39).'], ['Only outward, as cork', 'It also makes phelloderm inward (slide 39).'], ['Xylem inward and phloem outward', 'That is the vascular cambium (slides 35, 36).']],
     ['bot2-sg-phelloderm', 'r', 39, 'What is the main function of the phelloderm?', ['Storage', 'It is living parenchyma, permeable to water and gases (slide 39).'], ['Protection as a waterproof outer layer', 'That is cork (slide 39).'], ['Making new periderm', 'That is the cork cambium (slide 39).'], ['Carrying water upward', 'That is xylem (slide 35).']],
     ['bot2-sg-three', 'r', 'fruits:90', 'After 3 years of secondary growth, which structures are absent because periderm replaced them?', ['Epidermis, cortex and primary phloem', 'This is on the growth table (Fruits slide 90).'], ['Secondary xylem and xylem rays', 'These are still present (Fruits slide 90).'], ['Cork and secondary phloem', 'These are still present (Fruits slide 90).'], ['Only the pith', 'The table lists epidermis, cortex and primary phloem (Fruits slide 90).']],
+    ['bot2-sg-young-cortex', 'r', 34, 'In the young woody stem on slide 34, which layer lies between the cork cambium and the primary phloem?', ['Cortex', 'Slide 34 lists cork, cork cambium, cortex, primary phloem, from the outside in.'], ['Secondary xylem', 'Secondary xylem is inside the vascular cambium (slide 34).'], ['Pith', 'Pith is at the centre (Fruits slide 90).'], ['Vascular cambium', 'The vascular cambium lies between secondary phloem and secondary xylem (slide 34).']],
+    ['bot2-sg-young-px', 'r', 34, 'In a young woody stem, where is the primary xylem relative to the secondary xylem?', ['Inside it, toward the centre', 'Slide 34 lists secondary xylem, then primary xylem, going inward.'], ['Outside it, next to the vascular cambium', 'Secondary xylem is next to the vascular cambium (slide 34).'], ['Outside the cork', 'Cork is the outermost layer (slide 34).'], ['Between the secondary phloem and the vascular cambium', 'Nothing lies there: secondary phloem touches the vascular cambium from outside (slide 34).']],
     ['bot2-sg-tilia', 'r', 41, 'On the Tilia stem, which two parts make up the secondary xylem label?', ['Early wood and late wood', 'Both sit under the secondary xylem bracket (slide 41).'], ['Cork and cork cambium', 'These make up the periderm (slide 41).'], ['Bark and vascular ray', 'These are separate labels (slide 41).'], ['Pith and cortex', 'These are not under the secondary xylem bracket (slide 41).']]
   ]
 };
