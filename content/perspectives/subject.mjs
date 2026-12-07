@@ -26,6 +26,7 @@ export default {
       pspb: ['PhilPSP 2.0 page', 'PhilPSP 2.0 pages'],
       gpp: ['GPP page', 'GPP pages'],
       cmo: ['CMO 25 s.2021 page', 'CMO 25 s.2021 pages'],
+      guide: ['Activity 3 guide p.', 'Activity 3 guide pp.'],
       coe: ['Code of Ethics p.', 'Code of Ethics pp.'],
       ppha: ['PPhA Code p.', 'PPhA Code pp.'],
       partb: ['Unit 5 Part 2 page', 'Unit 5 Part 2 pages'],

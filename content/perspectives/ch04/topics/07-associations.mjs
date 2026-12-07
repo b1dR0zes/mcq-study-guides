@@ -82,6 +82,6 @@ export default {
   ],
   questions: [
     ['per4-org-ppha', 'r', 'mod:4', 'The PRC-accredited professional organization of pharmacists in the Philippines is:', ['Philippine Pharmacists Association (PPhA), Inc.', 'Stated on the associations page (Canvas Module 4).'], ['International Pharmaceutical Federation (FIP)', 'FIP is international (Canvas Module 4).'], ['Professional Regulatory Board of Pharmacy', 'The Board regulates; it is not the association (RA 10918 Sec. 6).'], ['Commission on Higher Education', 'CHED is a government agency (Canvas Module 4).']],
-    ['per4-org-benefit', 'r', 'mod:4', 'Which is listed as a professional benefit of membership in a pharmacy organization?', ['Access to research grants and scholarships', 'Listed on the associations page (Canvas Module 4).'], ['Exemption from the licensure exam', 'Not listed; the exam is required (RA 10918 Sec. 13).'], ['Automatic renewal of the PIC without CPD', 'Not listed; PIC renewal needs CPD proof (RA 10918 Sec. 20).'], ['Free medicines for life', 'Not listed (Canvas Module 4).']]
+    ['per4-org-benefit', 'r', 'mod:4', 'Which is a professional benefit of membership in a pharmacy organization?', ['Access to research grants and scholarships', 'Listed on the associations page (Canvas Module 4).'], ['Exemption from the licensure exam', 'Not listed; the exam is required (RA 10918 Sec. 13).'], ['Automatic renewal of the PIC without CPD', 'Not listed; PIC renewal needs CPD proof (RA 10918 Sec. 20).'], ['Free medicines for life', 'Not listed (Canvas Module 4).']]
   ]
 };
