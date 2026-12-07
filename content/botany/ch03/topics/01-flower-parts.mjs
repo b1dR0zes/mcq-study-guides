@@ -24,7 +24,10 @@ export default {
         petal: '<b>Petal</b>: whorl 2, corolla',
         ovule: '<b>Ovules</b>',
         sepal: '<b>Sepal</b>: whorl 1, calyx'
-      }
+      },
+      order: ['sepal', 'petal', 'fil', 'ovary'],
+      orderTitle: 'Whorls',
+      orderNames: { sepal: 'Calyx (sepals)', petal: 'Corolla (petals)', fil: 'Stamens', ovary: 'Carpel' }
     },
     {
       type: 'table',

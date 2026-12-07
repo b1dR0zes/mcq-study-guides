@@ -22,7 +22,8 @@ export default {
         xylem: '<b>Xylem</b>: cross or star (“eustele”)',
         phloem: '<b>Phloem</b>: between the xylem arms'
       },
-      order: ['epi', 'cortex', 'endo', 'peri', ['xylem', 'phloem']]
+      order: ['epi', 'cortex', 'endo', 'peri', ['xylem', 'phloem']],
+      orderNames: { phloem: 'phloem' }
     },
     {
       type: 'diagram',
