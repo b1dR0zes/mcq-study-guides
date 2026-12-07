@@ -502,6 +502,8 @@ export default {
         { t: 'It breaks down easily into its elements.', why: 'Breaking down easily into its elements describes nitrous oxide (p. 104).' },
         { t: 'It supports combustion more energetically than air.', why: 'That describes oxygen (p. 102).' }
       ]
-    }
+    },
+    ['ch08-ap-cyl', 'ap', 103, 'A gas cylinder is brown with green. It most likely holds:', ['Helium with 20% or 40% oxygen', 'Helium is brown; with oxygen it is brown and green (pp. 102-103).'], ['Oxygen alone', 'Oxygen is green, or has a green label (pp. 102-103).'], ['Up to 7% CO₂ in oxygen', 'That cylinder is gray and green (pp. 102-103).'], ['Nitrogen', 'Nitrogen is black (pp. 102-103).']],
+    ['ch08-an-o2n2o', 'an', 104, 'Two unlabeled gases both keep things burning. How can oxygen be told from nitrous oxide?', ['With nitric acid: oxygen gives reddish-brown vapors, nitrous oxide gives no reaction', 'This is how the book tells them apart (p. 104).'], ['By whether they support burning', 'Both keep things burning (p. 104).'], ['By density: oxygen is one third the density of air', 'One third the density of air is the helium–oxygen mix (p. 103).'], ['By freezing: oxygen forms dry ice', 'Dry ice is solid CO₂ (pp. 102-103).']]
   ]
 };

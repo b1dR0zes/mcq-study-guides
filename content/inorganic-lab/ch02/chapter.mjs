@@ -5,7 +5,7 @@ export default {
   title: 'Preparations: Exercises 10–15',
   pages: [10, 15],
   intro: {
-    html: 'Exercises 10–15 each prepare one pharmaceutical: <b>boric acid</b>, <b>sodium acetate</b>, <b>sodium citrate</b>, <b>potassium bitartrate</b>, <b>precipitated calcium carbonate</b> and <b>magnesia magma</b>. Each report gives the procedure, the reasons for its steps, identity tests, the equation, synonyms, uses and products. Topic 2.7 works through the theoretical and percent yield calculations the reports give.',
+    html: 'Exercises 10–15 each prepare one pharmaceutical: <b>boric acid</b>, <b>sodium acetate</b>, <b>sodium citrate</b>, <b>potassium bitartrate</b>, <b>precipitated calcium carbonate</b> and <b>magnesia magma</b>. Each report gives the procedure, the reasons for its steps, identity tests, the equation, synonyms, uses and products. Topics 2.1, 2.2 and 2.5 show the yield figures the reports give; 2.1 and 2.2 work the theoretical yield step by step.',
     page: [10, 15]
   },
   blankPages: [],
