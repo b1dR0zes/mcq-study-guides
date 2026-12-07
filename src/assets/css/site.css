@@ -877,6 +877,11 @@ a.plain:hover { color: var(--accent-ink); text-decoration: underline; }
 .pl-cork { fill: var(--pl-cork); stroke: var(--pl-cork-e); stroke-width: 1.5; }
 .pl-cam { fill: none; stroke: var(--pl-cam); stroke-width: 3; stroke-dasharray: 6 4; }
 .pl-ring { fill: none; stroke: var(--dg-line); stroke-width: 1.2; }
+/* Perspectives line icons */
+.pi-f { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.pi-s { fill: var(--surface); stroke: var(--text); stroke-width: 3; stroke-linejoin: round; }
+.pi-l { fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.pi-a { fill: var(--accent); }
 .pl-endo { fill: none; stroke: var(--pl-root-e); stroke-width: 5; }
 .pl-strip { fill: none; stroke: var(--pl-cork-e); stroke-width: 6; }
 .pl-water { fill: none; stroke: var(--pl-water); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
