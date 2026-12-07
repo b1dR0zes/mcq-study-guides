@@ -668,6 +668,8 @@ a.plain:hover { color: var(--accent-ink); text-decoration: underline; }
 .ts-tools { display: flex; justify-content: flex-end; margin: -8px 0 6px; }
 .topic-sec.off .ts-title { color: var(--faint); }
 .topic-sec.ch-end { margin-top: 72px; }
+.ch-overview > .list-title { margin-top: 0; font-size: var(--h2); }
+.ch-overview > .ch-intro { margin: 10px 0 22px; }
 .more { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin-top: 8px; }
 .more > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 16px var(--pad); border-radius: var(--radius); transition: background-color .15s ease; }
 .more > summary::-webkit-details-marker { display: none; }
