@@ -1,10 +1,10 @@
-/* 3.5 Precipitated calcium carbonate. Source: Exercise 14 post-lab report, pages 3 (background), 4–6 (reasons), 8–9 (identity test,
+/* 2.5 Precipitated calcium carbonate. Source: Exercise 14 post-lab report, pages 3 (background), 4–6 (reasons), 8–9 (identity test,
  * equations), 10 (guide questions 3–5), 11 (conclusion). The report gives the actual yield and percent only, not a theoretical yield. */
 import { tube, gas, crystals, C } from '../../../../lib/figures-lab.mjs';
 
 export default {
   slug: 'calcium-carbonate',
-  number: '3.5',
+  number: '2.5',
   title: 'Precipitated calcium carbonate',
   pages: [14, 14],
   intro: { html: 'Precipitated calcium carbonate (CaCO₃) is a highly pure, milky white, odourless, tasteless powder, practically insoluble in water and ethanol. It is prepared from <b>warm</b> solutions of <b>monohydrated sodium carbonate</b> and <b>calcium chloride</b>, then washed, oven-dried and tested.', page: 'fourteen:3' },

@@ -1,33 +1,30 @@
-/* Chapter 1 = Exercises 1–5, qualitative analysis of cation Groups I–V. Untagged numbers are exercise numbers;
- * tagged values ('three:5') are slide pages of that exercise's post-lab report. */
+/* Chapter 1 = Exercises 6–9, qualitative analysis of anion Groups I–IV.
+ * Untagged numbers are exercise numbers; tagged values ('nine:10') are slide pages of that exercise's report. */
 export default {
   number: 1,
-  title: 'Cation analysis: Groups I–V',
-  pages: [1, 5],
+  title: 'Anion analysis: Exercises 6–9',
+  pages: [6, 9],
   intro: {
-    html: 'Exercises 1–5 identify the cations group by group. Groups I–IV each have a reagent that makes the whole group precipitate: <b>HCl</b> (insoluble chlorides), <b>H₂S from thioacetamide</b> in acid (acid-insoluble sulfides), <b>NaOH</b> (insoluble hydroxides) and <b>ammonium carbonate</b>. Group V has no common group test, so each ion gets its own test. Each topic is one exercise; a citation such as “Ex. 3 p. 5” is page 5 of that exercise’s post-lab report.',
-    page: [1, 5]
+    html: 'Exercises 6–9 identify anions: Group I (carbonate, chromate, sulfite, oxalate, sulfide), Group II (sulfate, phosphate), Group III, the <b>silver group</b> (chloride, bromide, iodide, thiocyanate) and Group IV, the <b>soluble or independent group</b> (nitrate, nitrite, chlorate, acetate).',
+    page: [6, 9]
   },
   blankPages: [],
   objectives: [
-    'Name the ions of each cation group and the group’s other name.',
-    'State each group’s precipitating reagent and the colour of each product.',
-    'Give the confirmatory test for each ion and the reason for each important step.',
-    'Answer the guide questions of Exercises 1–5.'
+    'Name the anions in each group and each group’s other name.',
+    'State the reagent and positive result for each anion test, and the reason for each important step.',
+    'Describe the brown ring test and why it is not used for nitrite.'
   ],
   terms: [
-    ['Insoluble chlorides', 'Other name of Group I cations (Pb²⁺, Hg₂²⁺, Ag⁺)', 'one:13'],
-    ['Acid-insoluble sulfide group', 'Other name of Group II cations', 'two:12'],
-    ['Insoluble hydroxides', 'Other name of Group III cations', 'three:2'],
-    ['Ammonium carbonate', 'Group reagent of Group IV cations (Ba²⁺, Ca²⁺, Sr²⁺)', 'four:3'],
-    ['Nessler’s reagent', 'Alkaline solution of potassium tetraiodomercurate(II); detects NH₃ or NH₄⁺', 'two:13'],
-    ['Magneson I', '4-(4-Nitrophenylazo)resorcinol; gives a dark blue precipitate with Mg²⁺', 'five:10']
+    ['Wafting technique', 'Fanning vapours gently toward the nose instead of inhaling directly', 'six:6'],
+    ['Concentrated sulfuric acid group', 'Other name of Group II anions (also “acid radicals”)', 'seven:2'],
+    ['Silver group anions', 'Group III anions: Cl⁻, Br⁻, I⁻, SCN⁻', 'eight:2'],
+    ['Soluble (independent) group', 'Group IV anions: NO₃⁻, NO₂⁻, ClO₃⁻, CH₃COO⁻', 'nine:3'],
+    ['Magenta test', 'Alternative name of the fuchsin test', 'eight:12']
   ],
   plan: [
-    { number: '1.1', slug: 'group-1-cations', title: 'Group I cations: Pb²⁺, Hg₂²⁺, Ag⁺', pages: [1, 1] },
-    { number: '1.2', slug: 'group-2-cations', title: 'Group II cations: the sulfide group', pages: [2, 2] },
-    { number: '1.3', slug: 'group-3-cations', title: 'Group III cations: the hydroxide group', pages: [3, 3] },
-    { number: '1.4', slug: 'group-4-cations', title: 'Group IV cations: Ba²⁺, Ca²⁺, Sr²⁺', pages: [4, 4] },
-    { number: '1.5', slug: 'group-5-cations', title: 'Group V cations: Mg²⁺, K⁺, Na⁺, NH₄⁺', pages: [5, 5] }
+    { number: '1.1', slug: 'group-1-anions', title: 'Group I anions: carbonate to sulfide', pages: [6, 6] },
+    { number: '1.2', slug: 'group-2-anions', title: 'Group II anions: sulfate and phosphate', pages: [7, 7] },
+    { number: '1.3', slug: 'group-3-anions', title: 'Group III anions: the silver group', pages: [8, 8] },
+    { number: '1.4', slug: 'group-4-anions', title: 'Group IV anions: the soluble group', pages: [9, 9] }
   ]
 };

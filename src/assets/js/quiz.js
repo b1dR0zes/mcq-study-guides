@@ -64,7 +64,41 @@
   function item(q) { return { q: q, options: shuffle(q.options), need: 2 }; }
 
   /** Build the question set for the chosen settings. */
+  var LEVELS = ['remember', 'understand', 'apply', 'analyze', 'synthesize', 'evaluate'];
+  var LEVEL_NAMES = { remember: 'Remembering', understand: 'Understanding', apply: 'Applying', analyze: 'Analyzing', synthesize: 'Synthesis', evaluate: 'Evaluating' };
+  var tosRun = false;
+
+  function rowOf(q) {
+    var rows = (data.blueprint && data.blueprint.rows) || [];
+    for (var i = 0; i < rows.length; i++)
+      if (rows[i].from.some(function (f) { return f === q.ch || f === q.ch + '/' + q.ts; })) return i;
+    return -1;
+  }
+
+  /** Table-of-specifications draw: each topic row gets its count per level. A level the bank cannot fill
+   *  borrows from the same topic's other levels, so the topic still gets its full count. Rows keep exam order. */
+  function drawTos() {
+    var out = [];
+    data.blueprint.rows.forEach(function (row, r) {
+      var inRow = shuffle(data.questions.filter(function (q) { return rowOf(q) === r; }));
+      var picked = [];
+      var short = 0;
+      LEVELS.forEach(function (lv, i) {
+        var need = row.n[i] || 0;
+        var got = inRow.filter(function (q) { return q.lv === lv; }).slice(0, need);
+        picked = picked.concat(got);
+        short += need - got.length;
+      });
+      var spare = inRow.filter(function (q) { return picked.indexOf(q) < 0; });
+      picked = picked.concat(spare.slice(0, short));
+      out = out.concat(shuffle(picked));
+    });
+    return out;
+  }
+
   function draw(settings) {
+    tosRun = Boolean(settings.tos);
+    if (tosRun) return drawTos();
     var pool = data.questions;
     if (settings.chapters) pool = pool.filter(function (q) { return settings.chapters.indexOf(q.ch) >= 0; });
     if (settings.mode === 'mistakes') {
@@ -147,7 +181,8 @@
     optsEl.classList.remove('answered');
     var q = current.q;
     var where = data.scope === 'topic' ? '' : '<span class="tag tag-plain">' + (data.scope === 'exam' ? 'Ch ' + q.chn + ' · ' : '') + q.tn + ' ' + q.tt + '</span>';
-    tagsEl.innerHTML = where + '<span class="pg">' + q.page + '</span>';
+    var lvTag = data.blueprint && LEVEL_NAMES[q.lv] ? '<span class="tag tag-plain">' + LEVEL_NAMES[q.lv] + '</span>' : '';
+    tagsEl.innerHTML = where + lvTag + '<span class="pg">' + q.page + '</span>';
     textEl.innerHTML = q.text;
     optsEl.innerHTML = current.options.map(function (o, i) {
       return '<li><button class="opt" type="button" data-i="' + i + '" aria-pressed="false"><span class="key" aria-hidden="true">' + (i + 1) + '</span><span class="ot">' + o.t + '</span><span class="verdict"></span><span class="why">' + o.why + '</span></button></li>';
@@ -270,13 +305,20 @@
 
     // Score per chapter (exam) or per topic.
     var byExam = data.scope === 'exam';
-    $('res-group').textContent = byExam ? 'Chapter' : 'Topic';
+    $('res-group').textContent = tosRun ? 'Topic, then level' : byExam ? 'Chapter' : 'Topic';
     var groups = {}, order = [];
-    log.forEach(function (l) {
-      var k = byExam ? l.q.ch : l.q.key;
-      if (!groups[k]) { groups[k] = { title: byExam ? 'Chapter ' + l.q.chn : l.q.tn + ' ' + l.q.tt, key: l.q.key, n: 0, c: 0 }; order.push(k); }
+    var add = function (k, title, ok) {
+      if (!groups[k]) { groups[k] = { title: title, n: 0, c: 0 }; order.push(k); }
       groups[k].n++;
-      if (l.ok) groups[k].c++;
+      if (ok) groups[k].c++;
+    };
+    log.forEach(function (l) {
+      if (tosRun) { var r = rowOf(l.q); add('r' + r, data.blueprint.rows[r].label, l.ok); }
+      else if (byExam) add(l.q.ch, 'Chapter ' + l.q.chn, l.ok);
+      else add(l.q.key, l.q.tn + ' ' + l.q.tt, l.ok);
+    });
+    if (tosRun) LEVELS.forEach(function (lv) {
+      log.forEach(function (l) { if (l.q.lv === lv) add('lv-' + lv, 'Level: ' + LEVEL_NAMES[lv], l.ok); });
     });
     $('res-rows').innerHTML = order.map(function (k) {
       var r = groups[k];
@@ -324,9 +366,16 @@
 
   if (setup) {
     var countFs = $('count-fs');
+    var customFs = $('custom-fs');
+    var tosPicked = function () {
+      var s = setup.querySelector('input[name="set"]:checked');
+      return Boolean(s && s.value === 'tos');
+    };
     var syncCount = function () {
       var m = setup.querySelector('input[name="mode"]:checked').value;
-      if (countFs) countFs.hidden = m === 'mistakes' || m === 'streak';
+      var tos = tosPicked() && (m === 'practice' || m === 'timed');
+      if (countFs) countFs.hidden = tos || m === 'mistakes' || m === 'streak';
+      if (customFs) customFs.hidden = tos;
     };
     setup.addEventListener('change', syncCount);
     syncCount();
@@ -336,8 +385,9 @@
         mode: setup.querySelector('input[name="mode"]:checked').value,
         count: Number((setup.querySelector('input[name="count"]:checked') || {}).value || 0)
       };
+      settings.tos = tosPicked() && data.blueprint && (settings.mode === 'practice' || settings.mode === 'timed');
       var chs = setup.querySelectorAll('input[name="ch"]');
-      if (chs.length) {
+      if (chs.length && !settings.tos) {
         settings.chapters = Array.prototype.filter.call(chs, function (c) { return c.checked; }).map(function (c) { return c.value; });
         if (!settings.chapters.length) return msg('Pick at least one chapter.');
       }

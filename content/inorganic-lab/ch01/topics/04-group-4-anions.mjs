@@ -1,10 +1,10 @@
-/* 2.4 Group IV anions. Source: Exercise 9 post-lab report, pages 3–4 (background), 5–8 (reasons, slide images; the chlorate
+/* 1.4 Group IV anions. Source: Exercise 9 post-lab report, pages 3–4 (background), 5–8 (reasons, slide images; the chlorate
  * slide repeats the nitrate slide), 10–13 (results), 14–16 (guide questions; 15–16 are images), 17 (conclusion). */
 import { tube, gas, C } from '../../../../lib/figures-lab.mjs';
 
 export default {
   slug: 'group-4-anions',
-  number: '2.4',
+  number: '1.4',
   title: 'Group IV anions: the soluble group',
   pages: [9, 9],
   intro: { html: 'Group IV anions, the <b>soluble group</b> or <b>independent group</b>, are nitrate, nitrite, chlorate and acetate. They are exceptionally water-soluble and do not precipitate, so they are told apart by their behaviour with acids.', page: 'nine:3-4' },
@@ -132,9 +132,9 @@ export default {
     ['Test to tell chlorate from perchlorate', 'Aniline sulfate: chlorate violet, perchlorate no reaction', 'nine:14']
   ],
   questions: [
-    ['lab2-a4-name', 'r', 'nine:3', 'Group IV anions are also called the:', ['Soluble group or independent group', 'Stated in the background (Ex. 9 p. 3).'], ['Silver group', 'That is Group III anions (Ex. 8 p. 2).'], ['Concentrated sulfuric acid group', 'That is Group II anions (Ex. 7 p. 2).'], ['Insoluble chlorides', 'That is Group I cations (Ex. 1 p. 13).']],
+    ['lab2-a4-name', 'r', 'nine:3', 'Group IV anions are also called the:', ['Soluble group or independent group', 'Stated in the background (Ex. 9 p. 3).'], ['Silver group', 'That is Group III anions (Ex. 8 p. 2).'], ['Concentrated sulfuric acid group', 'That is Group II anions (Ex. 7 p. 2).'], ['Sulfide group', 'Group IV is the soluble or independent group (Ex. 9 p. 3).']],
     ['lab2-a4-conc', 'r', 'nine:4', 'Which Group IV anions react only with concentrated sulfuric acid?', ['Nitrate and chlorate', 'Stated in the background (Ex. 9 p. 4).'], ['Nitrite and acetate', 'These react with dilute mineral acid (Ex. 9 p. 4).'], ['Nitrate and acetate', 'Acetate reacts with dilute acid (Ex. 9 p. 4).'], ['Nitrite and chlorate', 'Nitrite reacts with dilute acid (Ex. 9 p. 4).']],
-    ['lab2-a4-ring', 'r', 'nine:10', 'In the brown ring test, the brown ring is the complex:', ['[Fe(NO)]²⁺', 'Stated in the nitrate results (Ex. 9 p. 10).'], ['[FeSCN]²⁺', 'That is the blood-red thiocyanate complex (Ex. 8 p. 5).'], ['[Cu(NH₃)₄]²⁺', 'That is deep blue copper (Ex. 2 p. 9).'], ['CrO(O₂)₂', 'That is the blue chromate product (Ex. 6 p. 13).']],
+    ['lab2-a4-ring', 'r', 'nine:10', 'In the brown ring test, the brown ring is the complex:', ['[Fe(NO)]²⁺', 'Stated in the nitrate results (Ex. 9 p. 10).'], ['[FeSCN]²⁺', 'That is the blood-red thiocyanate complex (Ex. 8 p. 5).'], ['Ag₂S', 'That is the black sulfide precipitate (Ex. 6 p. 12).'], ['CrO(O₂)₂', 'That is the blue chromate product (Ex. 6 p. 13).']],
     ['lab2-a4-fresh', 'r', 'nine:5', 'The FeSO₄ for the brown ring test must be freshly prepared because:', ['Fe²⁺ oxidizes to Fe³⁺ in air, and only fresh Fe²⁺ reduces nitrate to NO', 'Stated in the reasons (Ex. 9 p. 5).'], ['Old FeSO₄ is too dense', 'The reason is oxidation of Fe²⁺ in air (Ex. 9 p. 5).'], ['Fresh FeSO₄ releases acetic acid', 'The reason is oxidation of Fe²⁺ in air (Ex. 9 p. 5).'], ['Old FeSO₄ turns the ring violet', 'The reason is oxidation of Fe²⁺ in air (Ex. 9 p. 5).']],
     ['lab2-a4-noshake', 'r', 'nine:5', 'Concentrated H₂SO₄ is poured slowly down the side without shaking because:', ['The dense acid forms a separate layer, and the ring forms only where the layers meet', 'Stated in the reasons (Ex. 9 p. 5).'], ['Shaking releases chlorine gas', 'The reason is keeping the layers apart (Ex. 9 p. 5).'], ['The acid must dissolve the ring', 'The reason is keeping the layers apart (Ex. 9 p. 5).'], ['Shaking makes the ring blood red', 'The reason is keeping the layers apart (Ex. 9 p. 5).']],
     ['lab2-a4-nitrite-ring', 'r', 'nine:14', 'Is the brown ring test a reliable test for nitrite?', ['No; it is primarily used to identify nitrate', 'Stated in the guide answer (Ex. 9 p. 14).'], ['Yes; it is the specific nitrite test', 'The answer says no (Ex. 9 p. 14).'], ['Yes, but only with dilute acid', 'The answer says no (Ex. 9 p. 14).'], ['No, because nitrite precipitates first', 'Group IV anions do not precipitate (Ex. 9 p. 4).']],

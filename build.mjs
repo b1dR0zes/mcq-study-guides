@@ -102,6 +102,8 @@ async function build() {
   const { completeness } = await import(pathToFileURL(path.join(ROOT, 'lib', 'validate.mjs')).href + '?v=' + stamp);
   errors.push(...completeness(site));
   for (const w of warnings) console.warn('warning:', w);
+  const { blueprintGaps } = await import(pathToFileURL(path.join(ROOT, 'lib', 'validate.mjs')).href + '?v=' + stamp);
+  for (const g of blueprintGaps(site)) console.warn('blueprint:', g);
   if (errors.length) {
     for (const e of errors) console.error('error:', e);
     throw new Error(`${errors.length} content error(s). Nothing was built.`);

@@ -1,10 +1,10 @@
-/* 2.3 Group III anions. Source: Exercise 8 post-lab report, pages 2 (background), 4–7 (theoretical results and equations),
+/* 1.3 Group III anions. Source: Exercise 8 post-lab report, pages 2 (background), 4–7 (theoretical results and equations),
  * 8–9 (reasons for deviation), 10–11 (reasons for steps), 12 (guide questions). */
 import { tube, layers, C } from '../../../../lib/figures-lab.mjs';
 
 export default {
   slug: 'group-3-anions',
-  number: '2.3',
+  number: '1.3',
   title: 'Group III anions: the silver group',
   pages: [8, 8],
   intro: { html: 'Group III anions, the <b>silver group</b>, are chloride, bromide, iodide and thiocyanate. They are identified mainly by the <b>insolubility of their silver salts</b> and by how readily they are oxidized or reduced.', page: 'eight:2' },
@@ -118,7 +118,7 @@ export default {
     ['Alternative name of the fuchsin test', 'The Magenta test', 'eight:12']
   ],
   questions: [
-    ['lab2-a3-name', 'r', 'eight:2', 'Group III anions are also known as the:', ['Silver group anions', 'Stated in the background (Ex. 8 p. 2).'], ['Concentrated sulfuric acid group', 'That is Group II anions (Ex. 7 p. 2).'], ['Independent group', 'That is Group IV anions (Ex. 9 p. 3).'], ['Insoluble hydroxides', 'That is Group III cations (Ex. 3 p. 2).']],
+    ['lab2-a3-name', 'r', 'eight:2', 'Group III anions are also known as the:', ['Silver group anions', 'Stated in the background (Ex. 8 p. 2).'], ['Concentrated sulfuric acid group', 'That is Group II anions (Ex. 7 p. 2).'], ['Independent group', 'That is Group IV anions (Ex. 9 p. 3).'], ['Sulfide group', 'Group III anions are the silver group (Ex. 8 p. 2).']],
     ['lab2-a3-ions', 'r', 'eight:2', 'Which set lists the Group III anions?', ['Chloride, bromide, iodide, thiocyanate', 'Stated in the background (Ex. 8 p. 2).'], ['Sulfate and phosphate', 'Those are Group II (Ex. 7 p. 2).'], ['Nitrate, nitrite, chlorate, acetate', 'Those are Group IV (Ex. 9 p. 3).'], ['Carbonate, chromate, sulfite, oxalate, sulfide', 'Those are Exercise 6 (Ex. 6 p. 3).']],
     ['lab2-a3-agi', 'r', 'eight:12', 'Iodide with silver nitrate gives:', ['A yellow precipitate of AgI', 'Stated in the guide answer (Ex. 8 p. 12).'], ['A white, curdy precipitate of AgCl', 'That is chloride (Ex. 8 p. 12).'], ['A black precipitate of Ag₂S', 'That is sulfide (Ex. 6 p. 12).'], ['A white precipitate of AgSCN', 'That is thiocyanate (Ex. 8 p. 12).']],
     ['lab2-a3-agbr', 'r', 'eight:12', 'Bromide with silver nitrate gives a precipitate that is:', ['Cream or pale yellow (AgBr)', 'Stated in the guide answer (Ex. 8 p. 12).'], ['Yellow (AgI)', 'Yellow is iodide (Ex. 8 p. 12).'], ['White and curdy (AgCl)', 'That is chloride (Ex. 8 p. 12).'], ['Black', 'The answer gives cream or pale yellow (Ex. 8 p. 12).']],

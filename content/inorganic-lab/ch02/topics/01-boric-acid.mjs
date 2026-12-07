@@ -1,11 +1,11 @@
-/* 3.1 Boric acid. Source: Exercise 10 post-lab report, pages 2 (introduction), 3–6 (reasons), 8–9 (steps), 10 (identity test),
+/* 2.1 Boric acid. Source: Exercise 10 post-lab report, pages 2 (introduction), 3–6 (reasons), 8–9 (steps), 10 (identity test),
  * 11–16 (guide questions; 11 and 15 are handwritten images), 17–18 (conclusion, recommendations).
  * The report gives only the theoretical yield (8.11 g); actual and percent yield are not given. */
 import { flame, crystals, C } from '../../../../lib/figures-lab.mjs';
 
 export default {
   slug: 'boric-acid',
-  number: '3.1',
+  number: '2.1',
   title: 'Boric acid',
   pages: [10, 10],
   intro: { html: 'Boric acid is prepared by reacting <b>borax (sodium borate)</b> with <b>hydrochloric acid</b>. It is a weak inorganic acid: a colourless or white, odourless crystalline solid, soluble in water, alcohol, boiling water and glycerol, used for its mild antiseptic and buffering properties.', page: 'ten:2' },
@@ -108,7 +108,7 @@ export default {
     ['Theoretical yield of boric acid in the report', '8.11 g', 'ten:15']
   ],
   questions: [
-    ['lab3-ba-flame', 'r', 'ten:10', 'Boric acid mixed with methanol and ignited gives:', ['A green flame', 'Stated in the identity test (Ex. 10 p. 10).'], ['A lilac flame', 'Lilac is potassium (Ex. 5 p. 7).'], ['A yellow flame', 'Yellow is sodium (Ex. 11 slide 7).'], ['A carmine red flame', 'Carmine red is strontium (Ex. 4 p. 15).']],
+    ['lab3-ba-flame', 'r', 'ten:10', 'Boric acid mixed with methanol and ignited gives:', ['A green flame', 'Stated in the identity test (Ex. 10 p. 10).'], ['A violet flame', 'Violet to reddish-purple is potassium (Ex. 13 p. 5).'], ['A yellow flame', 'Yellow is sodium (Ex. 11 slide 7).'], ['A blue flame', 'The flame reported is green (Ex. 10 p. 10).']],
     ['lab3-ba-drop', 'r', 'ten:3', 'HCl is added dropwise in the boric acid preparation to:', ['Control the heat released and prevent local excess acidity and splashing', 'Stated in the reasons (Ex. 10 p. 3).'], ['Make the flame test green', 'The flame test uses methanol (Ex. 10 p. 10).'], ['Wash off sodium chloride', 'Cold water washes off NaCl (Ex. 10 p. 6).'], ['Speed up vacuum filtration', 'The Büchner funnel does that (Ex. 10 p. 5).']],
     ['lab3-ba-cool', 'r', 'ten:4', 'The solution is cooled to room temperature before filtering because:', ['Boric acid becomes less soluble as the temperature drops, so crystals form', 'Stated in the reasons (Ex. 10 p. 4).'], ['Hot solutions cannot be filtered', 'The reason given is solubility (Ex. 10 p. 4).'], ['Cooling removes HCl', 'Cold-water washing removes HCl (Ex. 10 p. 6).'], ['Boric acid is more soluble when cold', 'It is less soluble when cold (Ex. 10 p. 4).']],
     ['lab3-ba-wash', 'r', 'ten:6', 'Boric acid crystals are washed with cold water because:', ['Boric acid is less soluble in cold water, so little product is lost', 'Stated in the reasons (Ex. 10 p. 6).'], ['Cold water converts borax to boric acid', 'HCl does that (Ex. 10 p. 12).'], ['Boric acid is insoluble in hot water', 'It is more soluble in hot water (Ex. 10 p. 12).'], ['Cold water sterilizes the crystals', 'The reason given is solubility (Ex. 10 p. 6).']],

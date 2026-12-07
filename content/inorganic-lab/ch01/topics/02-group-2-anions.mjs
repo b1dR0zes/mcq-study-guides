@@ -1,10 +1,10 @@
-/* 2.2 Group II anions. Source: Exercise 7 post-lab report, pages 2 (background), 3–4 (reasons), 6–7 (results),
+/* 1.2 Group II anions. Source: Exercise 7 post-lab report, pages 2 (background), 3–4 (reasons), 6–7 (results),
  * 8 (guide questions), 9 (conclusion). */
 import { tube, C } from '../../../../lib/figures-lab.mjs';
 
 export default {
   slug: 'group-2-anions',
-  number: '2.2',
+  number: '1.2',
   title: 'Group II anions: sulfate and phosphate',
   pages: [7, 7],
   intro: { html: 'Group II anions, the <b>concentrated sulfuric acid group</b> anions or acid radicals, are sulfate and phosphate. They are precipitated with barium acetate (or a soluble barium salt) in neutral or slightly basic solution, and with ammonium molybdate in nitric acid.', page: 'seven:2' },
@@ -94,7 +94,7 @@ export default {
     ['Test specific to sulfate', 'Lead(II) acetate: white precipitate soluble in hot ammonium acetate', 'seven:8']
   ],
   questions: [
-    ['lab2-a2-name', 'r', 'seven:2', 'Group II anions are also known as the:', ['Concentrated sulfuric acid group', 'Stated in the background (Ex. 7 p. 2).'], ['Silver group', 'That is Group III anions (Ex. 8 p. 2).'], ['Soluble group', 'That is Group IV anions (Ex. 9 p. 3).'], ['Insoluble chlorides', 'That is Group I cations (Ex. 1 p. 13).']],
+    ['lab2-a2-name', 'r', 'seven:2', 'Group II anions are also known as the:', ['Concentrated sulfuric acid group', 'Stated in the background (Ex. 7 p. 2).'], ['Silver group', 'That is Group III anions (Ex. 8 p. 2).'], ['Soluble group', 'That is Group IV anions (Ex. 9 p. 3).'], ['Sulfide group', 'Group II anions are the concentrated sulfuric acid group (Ex. 7 p. 2).']],
     ['lab2-a2-hcl', 'r', 'seven:3', 'In the sulfate test, 6 M HCl is added first to:', ['Acidify the sample and remove interference from carbonate ions', 'Stated in the reasons (Ex. 7 p. 3).'], ['Provide barium ions', 'BaCl₂ provides barium (Ex. 7 p. 3).'], ['Form a yellow precipitate', 'Yellow is the phosphate test (Ex. 7 p. 7).'], ['Oxidize sulfate', 'The reason given is acidifying and removing carbonate (Ex. 7 p. 3).']],
     ['lab2-a2-po4', 'r', 'seven:7', 'Phosphate with 6 M HNO₃ and ammonium molybdate gives:', ['A yellow precipitate', 'Stated in the phosphate results (Ex. 7 p. 7).'], ['A white precipitate', 'White BaSO₄ is sulfate (Ex. 7 p. 6).'], ['A deep blue solution', 'That is the chromate test (Ex. 6 p. 9).'], ['A brown ring', 'That is the nitrate test (Ex. 9 p. 10).']],
     ['lab2-a2-temp', 'r', 'seven:4', 'The phosphate test solution is warmed in a bath:', ['Not exceeding 40 °C, for about 2 minutes', 'Stated in the reasons (Ex. 7 p. 4).'], ['At a full boil for 30 minutes', 'The report says not exceeding 40 °C (Ex. 7 p. 4).'], ['At 80 °C', 'The report says not exceeding 40 °C (Ex. 7 p. 4).'], ['Not at all; it is cooled in ice', 'The report says warmed, not exceeding 40 °C (Ex. 7 p. 4).']],

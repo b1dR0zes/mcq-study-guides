@@ -1,10 +1,10 @@
-/* 3.6 Magnesia magma. Source: Exercise 15 post-lab report, pages 2 (introduction), 3–8 (reasons), 10–11 (steps), 12 (identity test),
+/* 2.6 Magnesia magma. Source: Exercise 15 post-lab report, pages 2 (introduction), 3–8 (reasons), 10–11 (steps), 12 (identity test),
  * 13–16 (guide questions; 13–14 are handwritten images), 17–18 (conclusion, recommendations). The report gives no yield. */
 import { tube, gas, bottle, C } from '../../../../lib/figures-lab.mjs';
 
 export default {
   slug: 'magnesia-magma',
-  number: '3.6',
+  number: '2.6',
   title: 'Magnesia magma',
   pages: [15, 15],
   intro: { html: 'Magnesia magma, <b>Milk of Magnesia</b>, is an aqueous suspension of <b>magnesium hydroxide</b>, Mg(OH)₂: white, odourless and alkaline. Mg(OH)₂ is only slightly soluble in water. It is used as an <b>antacid</b> and an <b>osmotic laxative</b>.', page: 'fifteen:2' },

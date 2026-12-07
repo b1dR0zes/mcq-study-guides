@@ -1,10 +1,10 @@
-/* 3.3 Sodium citrate. Source: Exercise 12 post-lab report, pages 2 (background), 3 (reasons), 5–9 (results),
+/* 2.3 Sodium citrate. Source: Exercise 12 post-lab report, pages 2 (background), 3 (reasons), 5–9 (results),
  * 10 (guide questions 2–4; there is no question 1), 11 (conclusion). The report gives no amounts or yield. */
 import { tube, flame, C } from '../../../../lib/figures-lab.mjs';
 
 export default {
   slug: 'sodium-citrate',
-  number: '3.3',
+  number: '2.3',
   title: 'Sodium citrate',
   pages: [12, 12],
   intro: { html: 'Sodium citrate (most commonly trisodium citrate, Na₃C₆H₅O₇) is made by <b>neutralizing citric acid</b>, a weak triprotic acid, with a sodium base, then concentrating, crystallizing and drying. This lab used <b>sodium hydroxide</b>.', page: 'twelve:2' },

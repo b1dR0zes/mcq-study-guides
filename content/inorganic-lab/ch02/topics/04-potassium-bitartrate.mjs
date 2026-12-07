@@ -1,10 +1,10 @@
-/* 3.4 Potassium bitartrate. Source: Exercise 13 post-lab report, pages 2 (background), 4–7 (theoretical results and equations),
+/* 2.4 Potassium bitartrate. Source: Exercise 13 post-lab report, pages 2 (background), 4–7 (theoretical results and equations),
  * 8–9 (reasons for deviation), 10–11 (reasons for steps), 12 (guide questions). The report gives no yield. */
 import { tube, flame, mirror, crystals, C } from '../../../../lib/figures-lab.mjs';
 
 export default {
   slug: 'potassium-bitartrate',
-  number: '3.4',
+  number: '2.4',
   title: 'Potassium bitartrate',
   pages: [13, 13],
   intro: { html: 'Potassium bitartrate (KHC₄H₄O₆), <b>cream of tartar</b>, is a white crystalline powder with a pleasant acidic taste. It is prepared by adding <b>acetic acid</b> to <b>potassium sodium tartrate</b>, which precipitates the less soluble acid salt.', page: 'thirteen:2' },
