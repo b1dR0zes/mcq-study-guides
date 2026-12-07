@@ -944,3 +944,14 @@ a.plain:hover { color: var(--accent-ink); text-decoration: underline; }
 /* Formula names: "CO₃²⁻ (carbonate)". The name is quieter than the formula. */
 .fx-n { color: var(--muted); font-weight: 400; font-style: normal; }
 b .fx-n, strong .fx-n, th .fx-n { font-weight: 400; }
+
+/* Stacked table cells: one grid item per cell, so inline content (formula names, bold) stays on one line. */
+.cv { display: block; min-width: 0; }
+
+/* Continue where you left off */
+.resume { margin: 4px 0 var(--gap); }
+.resume a { display: grid; gap: 2px; padding: 16px 18px; border: 1px solid var(--accent); border-left-width: 4px; border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; transition: background-color .15s ease; }
+.resume a:hover { background: var(--accent-soft); }
+.resume-k { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
+.resume-t { font-weight: 600; }
+.resume-s { font-size: var(--fs-sm); color: var(--muted); }
