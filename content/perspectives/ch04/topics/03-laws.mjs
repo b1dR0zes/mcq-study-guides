@@ -25,35 +25,71 @@ export default {
     },
     {
       type: 'table',
-      id: 'law-list',
-      title: 'The 24 laws',
-      page: [2, 5],
+      id: 'laws-standards',
+      title: 'Group 1: Standards of the practice of pharmacy and pharmaceutical education',
+      page: 6,
       columns: [{ label: 'Law' }, { label: 'Name on the slides', recall: true }],
       rows: [
         ['RA 10918', 'The Philippine Pharmacy Act of 2016'],
         ['RA 8981', 'PRC Modernization Act of 2000'],
-        ['RA 10912', 'Continuing Professional Development Act of 2016'],
+        ['RA 10912', 'Continuing Professional Development Act of 2016']
+      ]
+    },
+    {
+      type: 'table',
+      id: 'laws-fdc',
+      title: 'Group 2: Standards for food, drugs, cosmetics and devices',
+      page: 7,
+      columns: [{ label: 'Law' }, { label: 'Name on the slides', recall: true }],
+      rows: [
         ['RA 3720', 'The Food, Drug, and Cosmetic Act of 1982 (as written on the slide)'],
         ['RA 9711', 'Food, Drugs and Cosmetics Act of 2008'],
         ['RA 8172', 'ASIN Law'],
         ['RA 9211', 'Tobacco Regulation Act of 2003'],
-        ['RA 10643', 'The Graphic Health Warnings Law of 2013'],
+        ['RA 10643', 'The Graphic Health Warnings Law of 2013']
+      ]
+    },
+    {
+      type: 'table',
+      id: 'laws-dd',
+      title: 'Group 3: Control of the use of dangerous drugs and counterfeit drugs',
+      page: 8,
+      columns: [{ label: 'Law' }, { label: 'Name on the slides', recall: true }],
+      rows: [
         ['RA 9165', 'Comprehensive Dangerous Drugs Act of 2002'],
         ['RA 10640', 'Amendment to RA 9165'],
-        ['RA 8203', 'Special Law on Counterfeit Drugs of 1996'],
+        ['RA 8203', 'Special Law on Counterfeit Drugs of 1996']
+      ]
+    },
+    {
+      type: 'table',
+      id: 'laws-access',
+      title: 'Group 4: Accessibility of drugs',
+      page: 9,
+      columns: [{ label: 'Law' }, { label: 'Name on the slides', recall: true }],
+      rows: [
         ['Primer', 'Primer on National Drug Policy'],
         ['RA 6675', 'The Generics Act of 1988'],
         ['RA 7394', 'Consumers Act of 1992'],
         ['RA 7581', 'The Price Act of 1992'],
         ['RA 10909', 'No Short-Changing Act of 2016'],
-        ['RA 7876', 'Senior Citizens Center Act of the Philippines of 1995'],
         ['RA 9994', 'Expanded Senior Citizens Act of 2010'],
         ['RA 10645', 'Mandatory PhilHealth coverage for all senior citizens (amends RA 7432 as amended by RA 9994)'],
-        ['RA 7432', 'Maximizes the contribution of senior citizens to nation building; grants benefits and special privileges'],
-        ['RA 9502', 'Universally Accessible Cheaper and Quality Medicines Act of 2008'],
-        ['RA 11223', 'Universal Health Care Act'],
+        ['RA 7876', 'Senior Citizens Center Act of the Philippines of 1995'],
+        ['RA 10911', 'Anti-Age Discrimination in Employment Act of 2016'],
         ['RA 8423', 'Traditional and Alternative Medicine Act of 1997'],
-        ['RA 10911', 'Anti-Age Discrimination in Employment Act of 2016']
+        ['RA 9502', 'Universally Accessible Cheaper and Quality Medicines Act of 2008']
+      ]
+    },
+    {
+      type: 'table',
+      id: 'laws-ungrouped',
+      title: 'On the list of 24 but in none of the four groups',
+      page: [5, 9],
+      columns: [{ label: 'Law' }, { label: 'Name on the slides', recall: true }],
+      rows: [
+        ['RA 7432', 'Maximizes the contribution of senior citizens to nation building; grants benefits and special privileges'],
+        ['RA 11223', 'Universal Health Care Act']
       ]
     },
     {
