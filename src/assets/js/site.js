@@ -263,18 +263,8 @@
       store.set('opened', opened);
     }
   }
-  /* Chapter page: the sidebar marks the section being read, and the place is remembered
-   * for "Continue where you left off". */
+  /* Chapter page: the sidebar marks the section being read. */
   var secs = $$('[data-topic-sec]');
-  var doc = $('.chapter-doc');
-  function remember(sec) {
-    if (!doc) return;
-    var link = $('[data-spy="' + sec.id + '"] .nav-t');
-    store.set('last', {
-      p: location.pathname, h: sec.id, s: doc.dataset.subject, st: doc.dataset.subjectTitle,
-      c: doc.dataset.chLabel, t: link ? link.textContent : '', at: Date.now()
-    });
-  }
   if (secs.length && 'IntersectionObserver' in window) {
     var spyLinks = $$('[data-spy]');
     var io = new IntersectionObserver(function (entries) {
@@ -284,7 +274,6 @@
             if (a.dataset.spy === en.target.id) a.setAttribute('aria-current', 'location');
             else a.removeAttribute('aria-current');
           });
-          remember(en.target);
         }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
@@ -292,29 +281,6 @@
   }
   paintStatus();
 
-  /* Home and subject pages: a link back to the last topic read. */
-  var resume = $('[data-resume]');
-  var last = store.get('last', null);
-  if (resume && last && last.p && (!resume.dataset.resume || resume.dataset.resume === last.s)) {
-    var ra = document.createElement('a');
-    ra.href = last.p + '#' + encodeURIComponent(last.h);
-    var rk = document.createElement('span');
-    rk.className = 'resume-k';
-    rk.textContent = 'Continue where you left off';
-    var rt = document.createElement('span');
-    rt.className = 'resume-t';
-    rt.textContent = (last.c ? last.c + ' · ' : '') + (last.t || 'Last topic');
-    ra.appendChild(rk);
-    ra.appendChild(rt);
-    if (!resume.dataset.resume && last.st) {
-      var rs = document.createElement('span');
-      rs.className = 'resume-s';
-      rs.textContent = last.st;
-      ra.appendChild(rs);
-    }
-    resume.appendChild(ra);
-    resume.hidden = false;
-  }
 
   /* ---------- Coverage checklist ticks (keyed by text hash) ---------- */
   var covBoxes = $$('input[data-cov]');
@@ -412,6 +378,19 @@
       paintSide();
     });
     paintSide();
+  }
+
+  /* Home: a random crying panda beside each subject, no two alike while there are enough. */
+  var pandas = $$('img[data-panda]');
+  if (pandas.length) {
+    var pool = [1, 2, 3, 4, 5];
+    for (var pi = pool.length - 1; pi > 0; pi--) {
+      var pj = Math.floor(Math.random() * (pi + 1));
+      var tmp = pool[pi]; pool[pi] = pool[pj]; pool[pj] = tmp;
+    }
+    pandas.forEach(function (img, i) {
+      img.src = img.getAttribute('src').replace(/p\d\.png$/, 'p' + pool[i % pool.length] + '.png');
+    });
   }
 
   window.MCQ = { sfx: sfx, store: store, statusOf: statusOf, labels: LABELS, paintStatus: paintStatus };

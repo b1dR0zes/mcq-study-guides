@@ -948,16 +948,11 @@ b .fx-n, strong .fx-n, th .fx-n { font-weight: 400; }
 /* Stacked table cells: one grid item per cell, so inline content (formula names, bold) stays on one line. */
 .cv { display: block; min-width: 0; }
 
-/* Continue where you left off */
-.resume { margin: 4px 0 var(--gap); }
-.resume a { display: grid; gap: 2px; padding: 16px 18px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent-soft); color: var(--text); text-decoration: none; transition: background-color .15s ease; }
-.resume a:hover { border-color: var(--accent-ink); }
-.resume-k { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
-.resume-t { font-weight: 600; }
-.resume-s { font-size: var(--fs-sm); color: var(--muted); }
-
 /* Home: maker line with the panda sticker */
 .maker { display: flex; align-items: center; gap: 14px; margin: 4px 0 var(--gap); }
 .maker img { width: 88px; height: auto; flex: none; }
 .maker p { margin: 0; display: grid; gap: 2px; color: var(--muted); }
 .maker p span:first-child { color: var(--text); font-weight: 600; }
+
+/* Home: panda sticker beside each subject */
+.subj-panda { width: 40px; height: 40px; object-fit: contain; flex: none; }

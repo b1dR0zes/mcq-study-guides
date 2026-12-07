@@ -6,7 +6,7 @@
 const ex = (n, word = 'p.') => [`Ex. ${n} ${word}`, `Ex. ${n} ${word === 'p.' ? 'pp.' : 'slides'}`];
 
 export default {
-  title: 'Pharmaceutical Inorganic Chemistry (Lab)',
+  title: 'Inorganic Chemistry (Lab)',
   short: 'Inorganic Lab',
   order: 1.5,
   idPrefix: 'lab|',

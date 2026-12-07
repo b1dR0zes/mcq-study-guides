@@ -4,7 +4,7 @@
  * 'lflr:24' and 'lfru:76' = slides of the Botany lecture decks (Flowers, Fruits), used where the lab deck is silent
  * (same teacher, as the student allowed). */
 export default {
-  title: 'Pharmaceutical Botany (Lab)',
+  title: 'Botany (Lab)',
   short: 'Botany Lab',
   order: 2.5,
   idPrefix: 'blab|',

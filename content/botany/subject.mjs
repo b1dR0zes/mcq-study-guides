@@ -1,7 +1,7 @@
 /* Botany (lecture). Facts come only from the course lecture slides (and the student's study guide for corolla shapes). */
 export default {
   title: 'Botany (Lec)',
-  short: 'Botany',
+  short: 'Botany Lec',
   order: 2,
   idPrefix: 'bot|',
   book: { title: 'Botany lecture slides: roots, stems, flowers and fruits' },

@@ -1,6 +1,6 @@
 /* Subject settings. One accent colour per subject (light and dark theme versions). */
 export default {
-  title: 'Inorganic Medicinal Chemistry (Lec)',
+  title: 'Inorganic Chemistry (Lec)',
   short: 'Inorganic Lec',
   order: 1,
   footer: 'Facts and page numbers come only from <i>Essentials of Inorganic Medicinal Chemistry</i> by Tan and See (2017 updated edition). Mnemonics are study aids and are not from the book.',
