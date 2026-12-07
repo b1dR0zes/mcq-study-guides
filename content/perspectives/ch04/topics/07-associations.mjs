@@ -1,4 +1,4 @@
-/* 4.7 Professional pharmacy associations. Source: Canvas Module 4 pages "Professional Pharmacy Associations" (citing Pharmacy Times, July 2019) and "Welcome to Module 4" (organization list); RA 10918 Sec. 41 (APO). */
+/* 4.7 Professional pharmacy associations. Source: Canvas Module 4 pages "Professional Pharmacy Associations" (citing Pharmacy Times, July 2019) and "Welcome to Module 4" (organization list); RA 10918 Sec. 41 (APO); CMO 25 s.2021 page 14 (PACOP). Other acronym expansions are outside the course files and are labelled so. */
 import { PICON as ICON } from '../../../../lib/figures-persp.mjs';
 
 export default {
@@ -29,12 +29,25 @@ export default {
       id: 'orgs',
       title: 'Organizations to know (Module 4 list)',
       page: 'mod:4',
-      columns: [{ label: 'Acronym' }, { label: 'What the course files say', recall: true }],
+      columns: [{ label: 'Acronym' }, { label: 'Stands for', recall: true }, { label: 'Where the name comes from' }],
       rows: [
-        ['PPhA', 'Philippine Pharmacists Association, Inc.: the PRC-accredited professional organization of pharmacists; the APO that submitted PhilPSP 2.0'],
-        ['FIP', 'International Pharmaceutical Federation: Statement of Professional Standards (Aug 2014); joint GPP guidelines with WHO'],
-        ['FAPA, AASP, PACOP, DOHLP, FJCPPHA, YPG, CPAP, IPAP, COSHWELL', 'Listed on the Module 4 page to know; the course files give no further details']
+        ['PPhA', 'Philippine Pharmacists Association, Inc.: the PRC-accredited professional organization of pharmacists; the APO that submitted PhilPSP 2.0', 'Course files (Canvas Module 4)'],
+        ['FIP', 'International Pharmaceutical Federation: Statement of Professional Standards (Aug 2014); joint GPP guidelines with WHO', 'Course files (Canvas Module 4)'],
+        ['PACOP', 'Philippine Association of Colleges of Pharmacy: the accredited body that gives consultancy visits to pharmacy schools below the national licensure passing average', 'Course files (CMO 25 s.2021 page 14)'],
+        ['FAPA', 'Federation of Asian Pharmaceutical Associations', 'Outside the course files'],
+        ['AASP', 'Asian Association of Schools of Pharmacy', 'Outside the course files'],
+        ['DOHLP', 'Department of Health League of Pharmacists', 'Outside the course files; found only in student notes, not confirmed'],
+        ['FJCPPhA', 'Federation of Junior Chapters of the Philippine Pharmacists Association (pharmacy students)', 'Outside the course files'],
+        ['YPG', 'Young Pharmacists Group (PPhA affiliate)', 'Outside the course files'],
+        ['CPAP', 'Community Pharmacists Association of the Philippines', 'Outside the course files'],
+        ['IPAP', 'Industrial Pharmacists Association of the Philippines', 'Outside the course files'],
+        ['COSHWELL', 'Cosmetics, Health and Wellness Pharmacists Association, Inc.', 'Outside the course files']
       ]
+    },
+    {
+      type: 'booknote',
+      html: 'The Module 4 page lists these organizations to know but expands only PPhA and FIP; PACOP is expanded in CMO 25 s.2021. The other names come from the organizations’ own pages and public sources, not the course files, so they have no quiz questions.',
+      page: 'cmo:14'
     },
     {
       type: 'watch',
