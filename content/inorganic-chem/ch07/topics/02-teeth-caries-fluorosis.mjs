@@ -13,7 +13,9 @@ export default {
       title: 'Tooth structure',
       page: 96,
       caption: 'Simplified cross-section of a molar.',
-      labels: { enamel: 'Enamel', dentin: 'Dentin', pulp: 'Pulp', ligament: 'Periodontal ligament', gum: 'Gum', cementum: 'Cementum', jawbone: 'Jawbone' }
+      labels: { enamel: 'Enamel', dentin: 'Dentin', pulp: 'Pulp', ligament: 'Periodontal ligament', gum: 'Gum', cementum: 'Cementum', jawbone: 'Jawbone' },
+      order: ['enamel', 'dentin', 'pulp'],
+      orderTitle: 'Crown'
     },
     {
       type: 'table',

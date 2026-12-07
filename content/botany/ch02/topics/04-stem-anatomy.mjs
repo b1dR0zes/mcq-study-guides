@@ -20,7 +20,10 @@ export default {
         cortex: '<b>Cortex</b>',
         mono: '<b>Monocot stem</b> (corn)',
         sc: 'Bundles <b>scattered</b>; ground tissue not split into pith and cortex'
-      }
+      },
+      order: ['cortex', 'ring', 'pith'],
+      orderTitle: 'Eudicot stem',
+      orderNames: { ring: 'Ring of bundles' }
     },
     {
       type: 'diagram',

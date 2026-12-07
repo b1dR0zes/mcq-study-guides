@@ -22,7 +22,8 @@ export default {
         coat: '<b>Seed coat</b>',
         endosperm: '<b>Endosperm</b>',
         embryo: '<b>Embryo</b>'
-      }
+      },
+      order: ['exo', 'meso', 'endo', 'coat', 'endosperm', 'embryo']
     },
     {
       type: 'figureGrid',

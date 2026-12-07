@@ -36,7 +36,9 @@ export default {
         r3: '<b>Strategy</b> (how?): MTM',
         r4: '<b>Behaviors</b> (what?): counseling, medication therapy review, motivational interviewing, disease management, documentation, follow-up',
         r5: '<b>Contexts</b> (where, when?): community, institutional, consulting practice, “anywhere the patient is”'
-      }
+      },
+      order: ['r1', 'r2', 'r3', 'r4', 'r5'],
+      orderFrom: 'inner'
     },
     {
       type: 'table',

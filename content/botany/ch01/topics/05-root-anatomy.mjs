@@ -21,7 +21,8 @@ export default {
         peri: '<b>Pericycle</b>: forms lateral roots',
         xylem: '<b>Xylem</b>: cross or star (“eustele”)',
         phloem: '<b>Phloem</b>: between the xylem arms'
-      }
+      },
+      order: ['epi', 'cortex', 'endo', 'peri', ['xylem', 'phloem']]
     },
     {
       type: 'diagram',
@@ -39,7 +40,8 @@ export default {
         peri: 'Pericycle',
         xylem: 'Xylem vessel',
         sym: '<b>Symplastic route</b>: through the cells. At the endodermis, everything must cross a plasma membrane.'
-      }
+      },
+      order: ['epi', 'cortex', 'endo', 'peri', 'xylem']
     },
     {
       type: 'diagram',

@@ -12,17 +12,19 @@ export default {
       art: 'woody',
       title: 'A three-year-old woody stem',
       page: [34, 41],
-      caption: 'Simplified drawing based on the Tilia (linden) stem on slide 41. Each pale ring line marks one growth ring.',
+      caption: 'Simplified drawing based on the Tilia (linden) stem on slide 41, with the periderm layers from slide 39. Dashed green lines are the two cambiums. Each ring line in the wood marks one growth ring.',
       labels: {
-        pith: '<b>Pith</b>',
-        xy: '<b>Secondary xylem</b> (wood): early and late wood',
-        grow: '<b>Growth ring</b>',
-        ray: '<b>Vascular ray</b>',
-        vc: '<b>Vascular cambium</b>: makes xylem inward, phloem outward',
-        ph: '<b>Secondary phloem</b>',
+        cork: '<b>Cork</b> (phellem): outer part of the bark',
         cc: '<b>Cork cambium</b> (phellogen)',
-        cork: '<b>Cork</b> (phellem): outer part of the bark'
-      }
+        pd: '<b>Phelloderm</b>',
+        ph: '<b>Secondary phloem</b>',
+        vc: '<b>Vascular cambium</b>: makes xylem inward, phloem outward',
+        xy: '<b>Secondary xylem</b> (wood): early and late wood',
+        pith: '<b>Pith</b>',
+        grow: '<b>Growth ring</b>',
+        ray: '<b>Vascular ray</b>'
+      },
+      order: ['cork', 'cc', 'pd', 'ph', 'vc', 'xy', 'pith']
     },
     {
       type: 'diagram',
@@ -38,7 +40,8 @@ export default {
         cc: '<b>Cork cambium</b> (phellogen)',
         pd: '<b>Phelloderm</b>',
         arrow: 'Cork cells made outward; phelloderm cells made inward'
-      }
+      },
+      order: ['cork', 'cc', 'pd']
     },
     {
       type: 'table',

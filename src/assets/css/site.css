@@ -913,3 +913,21 @@ a.plain:hover { color: var(--accent-ink); text-decoration: underline; }
 .ph figcaption span { color: var(--muted); font-size: .94em; }
 @media (max-width: 520px) { .ph-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 @media print { .ph-grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* Layered diagrams: number badges (1 = outermost unless the strip says otherwise) and the order strip under the drawing. */
+.dg-n { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 1.5em; height: 1.5em; padding: 0 .3em; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: .82em; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.dg-l.dg-has-n { display: flex; align-items: flex-start; gap: .4em; }
+.dg-l.dg-has-n .dg-n { margin-top: .05em; }
+.dg-l.dg-r.dg-has-n { justify-content: flex-end; }
+.dg-l.dg-c.dg-has-n { flex-direction: column; align-items: center; gap: 3px; }
+.dg-order { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 16px 0 6px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); font-size: var(--fs-sm); }
+.dg-order ol { display: contents; list-style: none; }
+.dg-order li { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.dg-order li + li::before { content: "\2192"; color: var(--muted); font-weight: 400; margin-right: 4px; }
+.dg-end { font-size: .78em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.dg-order .dg-end { margin-right: 4px; }
+.dg-order .dg-last { margin: 0 0 0 6px; }
+.dg-order .dg-last::before { content: "\2192"; margin-right: 8px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.recall-on .dg-order .rc:not(.shown) { display: inline-block; min-width: 4em; }
+.pl-gring { fill: none; stroke: var(--pl-xylem-e); stroke-width: 1.8; }
+.pl-ray { stroke: var(--pl-xylem-e); stroke-width: 1; opacity: .55; }
