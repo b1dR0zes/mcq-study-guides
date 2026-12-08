@@ -1,12 +1,12 @@
-/* Perspectives in Pharmacy (PHAR 1103). Facts come only from the Canvas Modules 1–6 files and pages.
+/* Perspectives in Pharmacy (PHAR 1103). Facts come only from the Canvas Orientation and Modules 1–6 files and pages.
  * Untagged page numbers are pages of each chapter's main file (named in the chapter intro); tagged values name another file. */
 export default {
   title: 'Perspectives in Pharmacy',
   short: 'Perspectives',
   order: 3,
   idPrefix: 'per|',
-  book: { title: 'PHAR 1103 Canvas Modules 1–6: unit slides, RA 10918, PhilPSP, GPP, Code of Ethics and module pages' },
-  footer: 'Facts come only from the PHAR 1103 Canvas Modules 1–6: the unit slide PDFs, the History of Pharmacy slides, the Seven Star Pharmacist article, RA 10918, the PhilPSP slides and PhilPSP 2.0, the FIP/WHO GPP guidelines, the Code of Ethics, and the module pages. Mnemonics are study aids and are not from the course files.',
+  book: { title: 'PHAR 1103 Canvas Orientation and Modules 1–6: Orientation slides, unit slides, RA 10918, PhilPSP, GPP, Code of Ethics and module pages' },
+  footer: 'Facts come only from the PHAR 1103 Canvas Orientation module and Modules 1–6: the Orientation slides and pages, the unit slide PDFs, the History of Pharmacy slides, the Seven Star Pharmacist article, RA 10918, the PhilPSP slides and PhilPSP 2.0, the FIP/WHO GPP guidelines, the Code of Ethics, and the module pages. Mnemonics are study aids and are not from the course files.',
   // Untagged numbers are pages of the chapter's main PDF. Tags name the other files.
   source: {
     one: 'page',
@@ -15,6 +15,7 @@ export default {
     note: 'Source note',
     col: 'Page',
     tags: {
+      ocv: ['Canvas Orientation page', 'Canvas Orientation pages'],
       hist: ['History slide', 'History slides'],
       ra: ['RA 10918 Sec.', 'RA 10918 Secs.'],
       mod: ['Canvas Module', 'Canvas Modules'],

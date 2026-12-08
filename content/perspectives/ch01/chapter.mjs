@@ -6,7 +6,7 @@ export default {
   title: 'Introduction: History and Evolution of Pharmacy',
   pages: [1, 32],
   intro: {
-    html: 'Module 1 covers the history of pharmacy (the <b>Great Moments</b> deck and the Module 1 page on Philippine pharmacy) and <b>Unit 1C</b>, Evolution of Pharmacy Practice: pharmacy as science and practice, the scope of practice, and new dimensions. Plain page numbers are pages of the <b>Unit 1C</b> slides. The exam outline also names Carolinian attributes, but the course files have no text on them, so they are not covered here.',
+    html: 'Module 1 covers the history of pharmacy (the <b>Great Moments</b> deck and the Module 1 page on Philippine pharmacy) and <b>Unit 1C</b>, Evolution of Pharmacy Practice: pharmacy as science and practice, the scope of practice, and new dimensions. Plain page numbers are pages of the <b>Unit 1C</b> slides. Carolinian attributes are in <b>Chapter 0</b>, Orientation.',
     page: 1
   },
   blankPages: [1],
