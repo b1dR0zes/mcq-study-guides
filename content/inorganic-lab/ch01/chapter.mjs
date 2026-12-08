@@ -23,7 +23,7 @@ export default {
         type: 'table',
         id: 'groups-at-a-glance',
         title: 'The 4 anion groups',
-        columns: [{ label: 'Group' }, { label: 'Also called' }, { label: 'Members' }],
+        columns: [{ label: 'Group' }, { label: 'Also called' }, { label: 'Members', recall: true }],
         rows: [
           ['Group I (5)', 'No other name given', [fx('CO₃²⁻', 'carbonate'), fx('CrO₄²⁻', 'chromate'), fx('SO₃²⁻', 'sulfite'), fx('C₂O₄²⁻', 'oxalate'), fx('S²⁻', 'sulfide')].join('<br>')],
           ['Group II (2)', 'Concentrated sulfuric acid group (acid radicals)', [fx('SO₄²⁻', 'sulfate'), fx('PO₄³⁻', 'phosphate')].join('<br>')],
