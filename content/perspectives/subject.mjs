@@ -1,7 +1,10 @@
 /* Perspectives in Pharmacy (PHAR 1103). Facts come only from the Canvas Orientation and Modules 1–6 files and pages.
  * Untagged page numbers are pages of each chapter's main file (named in the chapter intro); tagged values name another file. */
+import laws from './laws.mjs';
+
 export default {
   title: 'Perspectives in Pharmacy',
+  lawDrill: laws,
   short: 'Perspectives',
   order: 3,
   idPrefix: 'per|',

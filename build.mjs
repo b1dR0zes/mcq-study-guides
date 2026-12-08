@@ -132,6 +132,7 @@ async function build() {
     await write(s.slug, pages.subjectPage(site, s)), count++;
     await write(`${s.slug}/exam`, tools.examPage(site, s)), count++;
     await write(`${s.slug}/flashcards`, tools.flashcardsPage(site, s)), count++;
+    if (s.lawDrill) for (const d of tools.LAW_DRILLS) await write(`${s.slug}/${d.slug}`, tools.lawDrillPage(site, s, d)), count++;
     for (const c of s.chapters) {
       await write(`${s.slug}/${c.slug}`, pages.chapterPage(site, s, c)), count++;
       for (const [f, fn] of [['summary', 'summaryPage'], ['recall', 'recallPage'], ['quiz', 'chapterQuizPage']]) await write(`${s.slug}/${c.slug}/${f}`, tools[fn](site, s, c)), count++;
