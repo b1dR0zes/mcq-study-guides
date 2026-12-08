@@ -10,6 +10,29 @@ export default {
   intro: { html: 'Sodium citrate (most commonly trisodium citrate, Na₃C₆H₅O₇) is made by <b>neutralizing citric acid</b>, a weak triprotic acid, with a sodium base, then concentrating, crystallizing and drying. This lab used <b>sodium hydroxide</b>.', page: 'twelve:2' },
   quick: [
     {
+      type: 'equations',
+      id: 'equations',
+      title: 'Equations',
+      groups: [
+        {
+          label: "Preparation",
+          rows: [
+            { eq: "C₆H₈O₇ + 3NaHCO₃ → Na₃C₆H₅O₇ + 3CO₂ + 3H₂O", what: "Citric acid and sodium bicarbonate give sodium citrate", page: "twelve:10" }
+          ]
+        },
+        {
+          label: "Identity tests",
+          rows: [
+            { eq: "2Na₃C₆H₅O₇ (aq) + 3CaCl₂ (aq) → clear solution", what: "Calcium chloride TS, cold bath: clear solution", page: "twelve:6" },
+            { eq: "2Na₃C₆H₅O₇ (aq) + 3CaCl₂ (aq) → Ca₃(C₆H₅O₇)₂ (s) + 6NaCl (aq)", what: "Calcium chloride TS, hot bath: white precipitate", page: "twelve:7" },
+            { eq: "Ca₃(C₆H₅O₇)₂ (s) + 6HCl (aq) → 2C₆H₈O₇ (aq) + 3CaCl₂ (aq)", what: "Tube 1, 5 drops 6 M HCl: reported as a white precipitate", page: "twelve:8" },
+            { eq: "Ca₃(C₆H₅O₇)₂ (s) + NaOH (aq) → white precipitate remains insoluble", what: "Tube 2, 5 drops 6 M NaOH", page: "twelve:9" },
+            { eq: "Na₃C₆H₅O₇ (s) → bright golden-yellow flame", what: "Flame test (not performed)", page: "twelve:5" }
+          ]
+        }
+      ]
+    },
+    {
       type: 'figureGrid',
       id: 'tests',
       title: 'Identity tests with calcium chloride TS',

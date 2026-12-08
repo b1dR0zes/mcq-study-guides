@@ -10,6 +10,50 @@ export default {
   intro: { html: 'Exercise 6 identifies <b>carbonate, chromate, sulfite, oxalate and sulfide</b>. Each reacts with specific reagents to give a characteristic precipitate, a gas or a colour change.', page: 'six:3' },
   quick: [
     {
+      type: 'equations',
+      id: 'equations',
+      title: 'Equations',
+      groups: [
+        {
+          label: "Carbonate · CO₃²⁻",
+          rows: [
+            { eq: "CO₃²⁻ + Ba²⁺ → BaCO₃↓", what: "Barium chloride: white precipitate", page: "six:8" },
+            { eq: "CO₃²⁻ + Ba²⁺ + 2H⁺ → Ba²⁺ + H₂O + CO₂↑", what: "6 M HCl on the residue: the precipitate dissolves", page: "six:8" },
+            { eq: "CO₂ + CO₃²⁻ + H₂O → 2HCO₃⁻", what: "Phenolphthalein TS: pink solution", page: "six:8" }
+          ]
+        },
+        {
+          label: "Chromate · CrO₄²⁻",
+          rows: [
+            { eq: "2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O", what: "6 M nitric acid: yellow-orange solution", page: "six:9" },
+            { eq: "Cr₂O₇²⁻ + 3H₂O₂ + 8H⁺ → 2Cr³⁺ + 3O₂↑ + 7H₂O", what: "3% hydrogen peroxide: deep blue solution", page: "six:9", note: "This equation ends in Cr³⁺. The guide answer gives the deep blue as chromium(VI) peroxide, CrO(O₂)₂ or CrO₅ (page 13)." }
+          ]
+        },
+        {
+          label: "Sulfite · SO₃²⁻",
+          rows: [
+            { eq: "BaSO₃ (s) + 2H → Ba²⁺ + SO₂↑ + H₂O", what: "Barium chloride, then 6 M HCl: precipitate dissolves, SO₂ gas evolves", page: "six:10", note: "Printed as “2H” with no charge; the acid supplies H⁺." },
+            { eq: "BaSO₃ (s) + H₂O₂ (aq) → BaSO₄ (s) + H₂O (l)", what: "Then 3% hydrogen peroxide: white precipitate", page: "six:10" }
+          ]
+        },
+        {
+          label: "Oxalate · C₂O₄²⁻",
+          rows: [
+            { eq: "(COO)₂²⁻ + Ca²⁺ → (COO)₂↓", what: "Calcium chloride, then 6 M acetic acid: white precipitate", page: "six:11", note: "The printed product, (COO)₂, has no calcium; the white precipitate is calcium oxalate." },
+            { eq: "(COO)₂ → H₂O + CO↑ + CO₂", what: "Washed precipitate, 3 M sulfuric acid, boiled", page: "six:11" },
+            { eq: "5(COO)₂²⁻ + 2MnO₂ + 4H⁺ → 2Mn²⁺ + 10CO₂↑ + 2H₂O", what: "0.02 M potassium permanganate: black precipitate", page: "six:11", note: "The reagent added is permanganate (KMnO₄), but the equation prints MnO₂." }
+          ]
+        },
+        {
+          label: "Sulfide · S²⁻",
+          rows: [
+            { eq: "S²⁻ + 2H⁺ → H₂S↑", what: "3 M sulfuric acid: H₂S gas, rotten-egg odour", page: "six:12" },
+            { eq: "S²⁻ + 2Ag⁺ → Ag₂S↑", what: "0.1 M silver nitrate: black precipitate", page: "six:12", note: "Ag₂S is marked as a gas (↑), yet the result is a black precipitate." }
+          ]
+        }
+      ]
+    },
+    {
       type: 'figureGrid',
       id: 'results',
       title: 'Positive results',

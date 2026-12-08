@@ -10,6 +10,44 @@ export default {
   intro: { html: 'Group III anions, the <b>silver group</b>, are chloride, bromide, iodide and thiocyanate. They are identified mainly by the <b>insolubility of their silver salts</b> and by how readily they are oxidized or reduced.', page: 'eight:2' },
   quick: [
     {
+      type: 'equations',
+      id: 'equations',
+      title: 'Equations',
+      groups: [
+        {
+          label: "Iodide · I⁻",
+          rows: [
+            { eq: "2MnO₄⁻ (aq) + 10I⁻ (aq) + 16H⁺ (aq) → 2Mn²⁺ (aq) + 5I₂ (aq) + 8H₂O (l)", what: "6 M acetic acid: blue-black colour", page: "eight:4", note: "Given for the acetic acid step, whose listed reagent is 6 M CH₃COOH; no permanganate is listed." },
+            { eq: "I⁻ (aq) + Ag⁺ (aq) → AgI (s)↓", what: "0.1 M silver nitrate: yellow, curdy precipitate", page: "eight:4" },
+            { eq: "Cl₂ (aq) + 2I⁻ (aq) → 2Cl⁻ (aq) + I₂ (org)", what: "Chlorine water, chloroform: violet or purple chloroform layer", page: "eight:4" }
+          ]
+        },
+        {
+          label: "Thiocyanate · SCN⁻",
+          rows: [
+            { eq: "Ag⁺ (aq) + SCN⁻ (aq) → AgSCN (s)", what: "0.1 M silver nitrate, ammonia: white, curdy precipitate", page: "eight:5" },
+            { eq: "Fe³⁺ (aq) + SCN⁻ (aq) ⇌ [FeSCN]²⁺ (aq)", what: "1 M ferric chloride: blood-red colour", page: "eight:5" }
+          ]
+        },
+        {
+          label: "Bromide · Br⁻",
+          rows: [
+            { eq: "Ag⁺ (aq) + Br⁻ (aq) → AgBr (s)", what: "0.1 M silver nitrate: curdy, pale yellow precipitate", page: "eight:6" },
+            { eq: "Cl₂ (aq) + 2Br⁻ (aq) → 2Cl⁻ (aq) + Br₂ (org)", what: "Chlorine water, chloroform: orange-red, bromine dissolves", page: "eight:6", note: "Chlorine is printed as “Cl⁺₂”; chlorine water is Cl₂." },
+            { eq: "Cr₂O₇²⁻ (aq) + 14H⁺ (aq) + 6Br⁻ (aq) → 2Cr³⁺ (aq) + 7H₂O (l) + 3Br₂ (aq)", what: "Chromic acid: blue-violet colour", page: "eight:6" },
+            { eq: "S₂O₈²⁻ (aq) + 2Br⁻ (aq) → 2SO₄²⁻ (aq) + Br₂ (aq)", what: "Sodium persulfate: blue-violet colour", page: "eight:6" }
+          ]
+        },
+        {
+          label: "Chloride · Cl⁻",
+          rows: [
+            { eq: "Ag⁺ (aq) + Cl⁻ (aq) → AgCl (s)", what: "0.1 M silver nitrate: white, curdy precipitate", page: "eight:7" },
+            { eq: "3AgCl (s) + AsO₃³⁻ (aq) → Ag₃AsO₃ (s)↓ + 3Cl⁻ (aq)", what: "0.5 M sodium arsenite: yellow precipitate", page: "eight:7" }
+          ]
+        }
+      ]
+    },
+    {
       type: 'figureGrid',
       id: 'silver',
       title: 'Silver salts with 0.1 M AgNO₃',

@@ -10,6 +10,27 @@ export default {
   intro: { html: 'Magnesia magma, <b>Milk of Magnesia</b>, is an aqueous suspension of <b>magnesium hydroxide</b>, Mg(OH)₂: white, odourless and alkaline. Mg(OH)₂ is only slightly soluble in water. It is used as an <b>antacid</b> and an <b>osmotic laxative</b>.', page: 'fifteen:2' },
   quick: [
     {
+      type: 'equations',
+      id: 'equations',
+      title: 'Equations',
+      groups: [
+        {
+          label: "Preparation",
+          rows: [
+            { eq: "MgSO₄ (aq) + 2NaOH (aq) → Mg(OH)₂ (s) + Na₂SO₄ (aq)", what: "Magnesium sulfate and sodium hydroxide give magnesium hydroxide", page: "fifteen:14" }
+          ]
+        },
+        {
+          label: "Tests",
+          rows: [
+            { eq: "Mg(OH)₂ (s) + 2HCl (aq) → MgCl₂ (aq) + 2H₂O (l)", what: "Magnesium hydroxide with HCl", page: "fifteen:13" },
+            { eq: "MgCl₂ (aq) + Na₂CO₃ (aq) → MgCO₃ (s) + 2NaCl (aq)", what: "Magnesium chloride with sodium carbonate", page: "fifteen:13" },
+            { eq: "Mg²⁺ (aq) + CO₃²⁻ (aq) → MgCO₃ (s)", what: "Net ionic equation of the identification test", page: "fifteen:13" }
+          ]
+        }
+      ]
+    },
+    {
       type: 'numbers',
       id: 'key-numbers',
       items: [
@@ -67,8 +88,6 @@ export default {
       page: 'fifteen:13-16',
       columns: [{ label: 'Question' }, { label: 'Answer', recall: true }],
       rows: [
-        ['Preparation equation', 'MgSO₄ + 2NaOH → Mg(OH)₂ + Na₂SO₄'],
-        ['Identity-test net ionic equation', 'Mg²⁺ + CO₃²⁻ → MgCO₃'],
         ['Synonyms', 'Milk of Magnesia, Magnesium Hydroxide Suspension, Magma Magnesiae'],
         ['Uses', 'Antacid (hyperacidity, heartburn, indigestion); osmotic laxative (retains water in the intestines)'],
         ['Why citric acid is sometimes added', 'Improves taste and modifies pH; too much neutralizes Mg(OH)₂ and lowers alkalinity'],

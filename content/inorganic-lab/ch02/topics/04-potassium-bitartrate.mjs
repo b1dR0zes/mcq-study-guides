@@ -10,6 +10,39 @@ export default {
   intro: { html: 'Potassium bitartrate (KHC₄H₄O₆), <b>cream of tartar</b>, is a white crystalline powder with a pleasant acidic taste. It is prepared by adding <b>acetic acid</b> to <b>potassium sodium tartrate</b>, which precipitates the less soluble acid salt.', page: 'thirteen:2' },
   quick: [
     {
+      type: 'equations',
+      id: 'equations',
+      title: 'Equations',
+      groups: [
+        {
+          label: "Preparation",
+          rows: [
+            { eq: "KNaC₄H₄O₆ (aq) + CH₃COOH (aq) → KHC₄H₄O₆ (s)↓ + CH₃COONa (aq)", what: "Potassium sodium tartrate and dilute acetic acid: white crystals", page: "thirteen:4" }
+          ]
+        },
+        {
+          label: "Charring",
+          rows: [
+            { eq: "2KHC₄H₄O₆ (s) →Δ K₂CO₃ (s) + 4CO (g) + 5H₂O (g) + 3C (s)", what: "Heated 15 minutes: black residue, burnt-sugar odour", page: "thirteen:5" }
+          ]
+        },
+        {
+          label: "Silver mirror test",
+          rows: [
+            { eq: "2Ag⁺ (aq) + C₄H₄O₆²⁻ (aq) → Ag₂C₄H₄O₆ (s)↓", what: "Silver tartrate forms as the acid is neutralized", page: "thirteen:6" },
+            { eq: "Ag₂C₄H₄O₆ (s) + 4NH₃ (aq) → 2[Ag(NH₃)₂]⁺ (aq) + C₄H₄O₆²⁻ (aq)", what: "Dilute ammonia: it nearly redissolves", page: "thirteen:6" },
+            { eq: "2[Ag(NH₃)₂]⁺ (aq) + tartrate →Δ 2Ag (s)↓ + oxidized products + 4NH₃ (aq)", what: "Boiling water bath: silver mirror", page: "thirteen:6" }
+          ]
+        },
+        {
+          label: "Bitartrate test",
+          rows: [
+            { eq: "K⁺ (aq) + HC₄H₄O₆⁻ (aq) → KHC₄H₄O₆ (s)↓", what: "KCl and 6 M acetic acid: white crystalline precipitate", page: "thirteen:7" }
+          ]
+        }
+      ]
+    },
+    {
       type: 'flow',
       id: 'steps',
       title: 'Preparation',

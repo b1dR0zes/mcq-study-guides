@@ -11,6 +11,25 @@ export default {
   intro: { html: 'Boric acid is prepared by reacting <b>borax (sodium borate)</b> with <b>hydrochloric acid</b>. It is a weak inorganic acid: a colourless or white, odourless crystalline solid, soluble in water, alcohol, boiling water and glycerol, used for its mild antiseptic and buffering properties.', page: 'ten:2' },
   quick: [
     {
+      type: 'equations',
+      id: 'equations',
+      title: 'Equations',
+      groups: [
+        {
+          label: "Preparation",
+          rows: [
+            { eq: "Na₂B₄O₇·10H₂O + 2HCl → 4H₃BO₃ + 2NaCl + 5H₂O", what: "Borax and hydrochloric acid give boric acid", page: "ten:11" }
+          ]
+        },
+        {
+          label: "Identity test",
+          rows: [
+            { eq: "H₃BO₃ + 3CH₃OH ⇌ B(OCH₃)₃ + 3H₂O", what: "Methanol flame test: methyl borate", page: "ten:11" }
+          ]
+        }
+      ]
+    },
+    {
       type: 'numbers',
       id: 'key-numbers',
       items: [
@@ -65,8 +84,6 @@ export default {
       page: 'ten:11-16',
       columns: [{ label: 'Question' }, { label: 'Answer', recall: true }],
       rows: [
-        ['Preparation equation', 'Na₂B₄O₇·10H₂O + 2HCl → 4H₃BO₃ + 2NaCl + 5H₂O'],
-        ['Flame test equation', 'H₃BO₃ + 3CH₃OH ⇌ B(OCH₃)₃ + 3H₂O'],
         ['Can sulfuric acid replace HCl?', 'Yes, it provides the H⁺; it gives sodium sulfate instead of sodium chloride'],
         ['Synonyms', 'Orthoboric acid, boracic acid, hydrogen borate, boron trihydroxide, trihydroxyborane'],
         ['Ophthalmic use', 'Formulate, adjust pH and tonicity, and sterilize; the lab crystals are not for direct eye use'],

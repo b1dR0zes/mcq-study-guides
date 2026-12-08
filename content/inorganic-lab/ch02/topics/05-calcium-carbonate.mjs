@@ -10,6 +10,26 @@ export default {
   intro: { html: 'Precipitated calcium carbonate (CaCO₃) is a highly pure, milky white, odourless, tasteless powder, practically insoluble in water and ethanol. It is prepared from <b>warm</b> solutions of <b>monohydrated sodium carbonate</b> and <b>calcium chloride</b>, then washed, oven-dried and tested.', page: 'fourteen:3' },
   quick: [
     {
+      type: 'equations',
+      id: 'equations',
+      title: 'Equations',
+      groups: [
+        {
+          label: "Preparation",
+          rows: [
+            { eq: "Na₂CO₃·H₂O (aq) + CaCl₂ (aq) → CaCO₃ (s)↓ + 2NaCl (aq) + H₂O (l)", what: "Sodium carbonate and calcium chloride give precipitated calcium carbonate", page: "fourteen:9" }
+          ]
+        },
+        {
+          label: "Tests",
+          rows: [
+            { eq: "CaCO₃ (s) + 2HCl (aq) → CaCl₂ (aq) + H₂O (l) + CO₂ (g)↑", what: "Identity test, 6 M HCl: effervescence, clear solution", page: "fourteen:8" },
+            { eq: "NaCl (aq) + AgNO₃ (aq) → AgCl (s)↓ + NaNO₃ (aq)", what: "Chloride washing test", page: "fourteen:9" }
+          ]
+        }
+      ]
+    },
+    {
       type: 'numbers',
       id: 'key-numbers',
       items: [
@@ -65,7 +85,6 @@ export default {
       page: 'fourteen:9-10',
       columns: [{ label: 'Question' }, { label: 'Answer', recall: true }],
       rows: [
-        ['Preparation equation', 'Na₂CO₃·H₂O + CaCl₂ → CaCO₃ + 2NaCl + H₂O'],
         ['Synonyms', 'PCC, precipitated chalk, purified chalk, prepared chalk, E170, synthetic calcium carbonate, chemical calcium carbonate'],
         ['Uses', 'Antacid; dietary calcium supplement (hypocalcemia); phosphate binder in chronic kidney disease'],
         ['Why warm, not cold?', 'Retrograde solubility: at ~60 °C it is less soluble, so more yield, better crystals, easy filtration']

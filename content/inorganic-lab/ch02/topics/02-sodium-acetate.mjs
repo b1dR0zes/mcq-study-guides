@@ -10,6 +10,28 @@ export default {
   intro: { html: 'Sodium acetate (CH₃COONa) is a white, highly water-soluble, <b>hygroscopic</b> crystalline solid. It is prepared by reacting <b>monohydrated sodium carbonate</b> with <b>glacial acetic acid</b>, and is used as an electrolyte replenisher, urinary alkalizing agent and IV buffering agent.', page: 'eleven:3' },
   quick: [
     {
+      type: 'equations',
+      id: 'equations',
+      title: 'Equations',
+      groups: [
+        {
+          label: "Preparation",
+          rows: [
+            { eq: "Na₂CO₃·H₂O + 2CH₃COOH → 2CH₃COONa + CO₂↑ + 2H₂O", what: "Sodium carbonate and acetic acid give sodium acetate", page: "eleven:8" }
+          ]
+        },
+        {
+          label: "Identity tests",
+          rows: [
+            { eq: "CH₃COONa (s) → Na⁺ (aq) + CH₃COO⁻ (aq)", what: "Sodium acetate dissolves", page: "eleven:8" },
+            { eq: "CH₃COO⁻ (aq) + H⁺ (aq) → CH₃COOH (aq)", what: "6 M HCl: vinegar-like odour", page: "eleven:8" },
+            { eq: "Fe³⁺ (aq) + 3CH₃COO⁻ (aq) → Fe(CH₃COO)₃ (aq)", what: "Ferric chloride TS: reddish-brown solution", page: "eleven:8" },
+            { eq: "Na⁺ → yellow flame", what: "Flame test (theoretical)", page: "eleven:7" }
+          ]
+        }
+      ]
+    },
+    {
       type: 'numbers',
       id: 'key-numbers',
       items: [
@@ -64,7 +86,6 @@ export default {
       page: 'eleven:8-9',
       columns: [{ label: 'Question' }, { label: 'Answer', recall: true }],
       rows: [
-        ['Preparation equation', 'Na₂CO₃·H₂O + 2CH₃COOH → 2CH₃COONa + CO₂ + 2H₂O'],
         ['Official description', 'Colourless, transparent crystals or granular crystalline powder; odourless or faint acetous odour; freely soluble in water, sparingly in alcohol'],
         ['Synonyms', 'Sodium ethanoate, acetic acid sodium salt, sodium salt of acetic acid'],
         ['Uses', 'Electrolyte replenisher (sodium source in hyponatremia); systemic and urinary alkalinizer (metabolized to bicarbonate)'],

@@ -10,6 +10,25 @@ export default {
   intro: { html: 'Group II anions, the <b>concentrated sulfuric acid group</b> anions or acid radicals, are sulfate and phosphate. They are precipitated with barium acetate (or a soluble barium salt) in neutral or slightly basic solution, and with ammonium molybdate in nitric acid.', page: 'seven:2' },
   quick: [
     {
+      type: 'equations',
+      id: 'equations',
+      title: 'Equations',
+      groups: [
+        {
+          label: "Sulfate · SO₄²⁻",
+          rows: [
+            { eq: "Na₂SO₄ (aq) + BaCl₂ (aq) → BaSO₄ (s) + 2NaCl (aq)", what: "6 M HCl, then 1 M barium chloride: white precipitate", page: "seven:6" }
+          ]
+        },
+        {
+          label: "Phosphate · PO₄³⁻",
+          rows: [
+            { eq: "Na₂HPO₄ (aq) + 12(NH₄)₂MoO₄ (aq) + 23HNO₃ → (NH₄)₃PMo₁₂O₄₀ (s) + 21NH₄NO₃ (aq) + 2NaNO₃ (aq) + 12H₂O (l)", what: "6 M nitric acid and ammonium molybdate, warmed: yellow precipitate", page: "seven:7" }
+          ]
+        }
+      ]
+    },
+    {
       type: 'figureGrid',
       id: 'results',
       title: 'Positive results',

@@ -10,6 +10,43 @@ export default {
   intro: { html: 'Group IV anions, the <b>soluble group</b> or <b>independent group</b>, are nitrate, nitrite, chlorate and acetate. They are exceptionally water-soluble and do not precipitate, so they are told apart by their behaviour with acids.', page: 'nine:3-4' },
   quick: [
     {
+      type: 'equations',
+      id: 'equations',
+      title: 'Equations',
+      groups: [
+        {
+          label: "Nitrate · NO₃⁻",
+          rows: [
+            { eq: "4NO₂⁻ + 2H₂SO₄ → 4NO₂↑ + O₂↑ + 2SO₄²⁻ + 2H₂O", what: "Concentrated sulfuric acid: reddish-brown vapour", page: "nine:10", note: "Printed under the nitrate test, but it starts from nitrite, NO₂⁻." },
+            { eq: "2NO₃⁻ + 4H₂SO₄ + 6Fe²⁺ → 6Fe³⁺ + 2NO↑ + 4SO₄²⁻ + 4H₂O", what: "Ferrous sulfate, then concentrated sulfuric acid down the side", page: "nine:10" },
+            { eq: "Fe²⁺ + NO↑ → [Fe(NO)]²⁺", what: "Brown ring forms", page: "nine:10" }
+          ]
+        },
+        {
+          label: "Nitrite · NO₂⁻",
+          rows: [
+            { eq: "NO₂⁻ (aq) + H⁺ (aq) → HNO₂ (aq)", what: "6 M sulfuric acid: nitrous acid forms", page: "nine:11" },
+            { eq: "2HNO₂ (aq) → NO + NO₂ + H₂O (l)", what: "Nitrous acid decomposes", page: "nine:11" },
+            { eq: "2NO + O₂ → 2NO₂", what: "Brown nitrogen dioxide fumes", page: "nine:11" }
+          ]
+        },
+        {
+          label: "Chlorate · ClO₃⁻",
+          rows: [
+            { eq: "ClO₃⁻ (aq) + Fe²⁺ (aq) + 6H⁺ (aq) → 6Fe³⁺ (aq) + 3H₂O (l)", what: "6 M nitric acid, then 6 M ferrous sulfate: pale yellow-green solution", page: "nine:12", note: "Not balanced as printed: one Fe²⁺ on the left, six Fe³⁺ on the right, and no chlorine product." },
+            { eq: "ClO₃⁻ (aq) + 6I⁻ (aq) + 6H⁺ (aq) → Cl⁻ (aq) + 3H₂O (l)", what: "6 M nitric acid, then 6 M potassium chloride: yellow solution", page: "nine:12", note: "The equation uses iodide (I⁻), but the step adds KCl; the iodine formed is not shown." }
+          ]
+        },
+        {
+          label: "Acetate · CH₃COO⁻",
+          rows: [
+            { eq: "CH₃COONa (aq) + H₂SO₄ (aq) → CH₃COO (aq) + NaHSO₄ (aq)", what: "6 M sulfuric acid: vinegar odour", page: "nine:13", note: "The product is printed as “CH₃COO”; the vinegar odour is acetic acid, CH₃COOH." },
+            { eq: "CH₃COOH (l) + C₂H₅CH (l) → CH₃COOC₂H₅ (l) + H₂O (l)", what: "Concentrated sulfuric acid and 96% ethanol: fruity, glue-like odour", page: "nine:13", note: "Ethanol is printed as “C₂H₅CH”; ethanol is C₂H₅OH." }
+          ]
+        }
+      ]
+    },
+    {
       type: 'table',
       id: 'acids',
       title: 'Behaviour toward mineral acids',
