@@ -96,6 +96,7 @@ async function build() {
     import(pathToFileURL(path.join(ROOT, 'lib', 'pages.mjs')).href + '?v=' + stamp),
     import(pathToFileURL(path.join(ROOT, 'lib', 'tools.mjs')).href + '?v=' + stamp)
   ]);
+  const cmp = await import(pathToFileURL(path.join(ROOT, 'lib', 'compounds.mjs')).href + '?v=' + stamp);
   const site = (SITE = await loadSite());
   linkErrors.length = 0;
   const { errors, warnings } = validate(site);
@@ -132,6 +133,10 @@ async function build() {
     await write(s.slug, pages.subjectPage(site, s)), count++;
     await write(`${s.slug}/exam`, tools.examPage(site, s)), count++;
     await write(`${s.slug}/flashcards`, tools.flashcardsPage(site, s)), count++;
+    if (s.compounds) {
+      await write(`${s.slug}/compounds`, cmp.compoundsPage(site, s)), count++;
+      for (const d of cmp.COMPOUND_DRILLS) await write(`${s.slug}/${d.slug}`, cmp.compoundDrillPage(site, s, d)), count++;
+    }
     if (s.lawDrill) for (const d of tools.LAW_DRILLS) await write(`${s.slug}/${d.slug}`, tools.lawDrillPage(site, s, d)), count++;
     for (const c of s.chapters) {
       await write(`${s.slug}/${c.slug}`, pages.chapterPage(site, s, c)), count++;

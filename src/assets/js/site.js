@@ -393,5 +393,16 @@
     });
   }
 
+  /* Compound names: switch between the by-element and by-use groupings. */
+  $$('[data-views]').forEach(function (box) {
+    var btns = $$('[data-view-btn]', box);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        $$('[data-view]', box).forEach(function (sec) { sec.hidden = sec.dataset.view !== b.dataset.viewBtn; });
+      });
+    });
+  });
+
   window.MCQ = { sfx: sfx, store: store, statusOf: statusOf, labels: LABELS, paintStatus: paintStatus };
 })();

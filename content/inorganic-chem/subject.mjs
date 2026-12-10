@@ -1,6 +1,9 @@
 /* Subject settings. One accent colour per subject (light and dark theme versions). */
+import list, { ELEMENT_ORDER, USE_ORDER, LOOKALIKES } from './compounds.mjs';
+
 export default {
   title: 'Inorganic Chemistry (Lec)',
+  compounds: { list, elementOrder: ELEMENT_ORDER, useOrder: USE_ORDER, lookalikes: LOOKALIKES },
   short: 'Inorganic Lec',
   order: 1,
   footer: 'Facts and page numbers come only from <i>Essentials of Inorganic Medicinal Chemistry</i> by Tan and See (2017 updated edition). Mnemonics are study aids and are not from the book.',
