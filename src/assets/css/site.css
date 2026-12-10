@@ -984,3 +984,8 @@ b .fx-n, strong .fx-n, th .fx-n { font-weight: 400; }
 .cmp-note { display: block; margin-top: 4px; font-size: var(--fs-sm); color: var(--muted); }
 .cmp-note svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
 .cmp-views td:last-child { white-space: nowrap; }
+
+/* Anion tests page */
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border-strong); margin-right: 7px; vertical-align: -1px; flex: none; }
+.an-ion { white-space: nowrap; color: var(--muted); }
+.cmp-views h3 .sw { width: 14px; height: 14px; }

@@ -97,6 +97,7 @@ async function build() {
     import(pathToFileURL(path.join(ROOT, 'lib', 'tools.mjs')).href + '?v=' + stamp)
   ]);
   const cmp = await import(pathToFileURL(path.join(ROOT, 'lib', 'compounds.mjs')).href + '?v=' + stamp);
+  const anl = await import(pathToFileURL(path.join(ROOT, 'lib', 'anions.mjs')).href + '?v=' + stamp);
   const site = (SITE = await loadSite());
   linkErrors.length = 0;
   const { errors, warnings } = validate(site);
@@ -133,6 +134,10 @@ async function build() {
     await write(s.slug, pages.subjectPage(site, s)), count++;
     await write(`${s.slug}/exam`, tools.examPage(site, s)), count++;
     await write(`${s.slug}/flashcards`, tools.flashcardsPage(site, s)), count++;
+    if (s.anions) {
+      await write(`${s.slug}/anions`, anl.anionsPage(site, s)), count++;
+      for (const d of anl.ANION_DRILLS) await write(`${s.slug}/${d.slug}`, anl.anionDrillPage(site, s, d)), count++;
+    }
     if (s.compounds) {
       await write(`${s.slug}/compounds`, cmp.compoundsPage(site, s)), count++;
       for (const d of cmp.COMPOUND_DRILLS) await write(`${s.slug}/${d.slug}`, cmp.compoundDrillPage(site, s, d)), count++;

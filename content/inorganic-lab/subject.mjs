@@ -5,7 +5,10 @@
  * The reports are student slides and sometimes disagree with themselves: those spots carry a Source note and get no quiz question. */
 const ex = (n, word = 'p.') => [`Ex. ${n} ${word}`, `Ex. ${n} ${word === 'p.' ? 'pp.' : 'slides'}`];
 
+import anionList, { GROUPS as ANION_GROUPS, COLOURS as ANION_COLOURS, HOOKS as ANION_HOOKS } from './anions.mjs';
+
 export default {
+  anions: { list: anionList, groups: ANION_GROUPS, colours: ANION_COLOURS, hooks: ANION_HOOKS },
   title: 'Inorganic Chemistry (Lab)',
   short: 'Inorganic Lab',
   order: 1.5,
