@@ -209,6 +209,9 @@
     // Tapping a drawing in a figure grid reveals its label too.
     var item = !el && e.target.closest('.recall-on .fitem');
     if (item) el = item.querySelector('.rc:not(.shown)');
+    // Anion test tiles: tapping the tube or any hidden part reveals the whole test.
+    var tile = e.target.closest('.recall-on .an-t');
+    if (tile) { $$('.rc:not(.shown)', tile).forEach(reveal); return; }
     if (el) reveal(el);
   });
   document.addEventListener('keydown', function (e) {

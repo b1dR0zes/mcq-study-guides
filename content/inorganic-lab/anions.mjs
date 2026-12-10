@@ -32,7 +32,7 @@ export const COLOURS = [
 
 const r = (grp, an, ion, test, result, prod, col, page, extra = {}) => ({ grp, an, ion, test, result, prod, col, page, ...extra });
 
-export default [
+const ROWS = [
   // Group I
   r('Group I', 'Carbonate', 'CO₃²⁻', '1 M BaCl₂', 'White precipitate', 'BaCO₃', 'White precipitate', 'six:8'),
   r('Group I', 'Carbonate', 'CO₃²⁻', '6 M HCl on the barium precipitate', 'Precipitate dissolves; CO₂ gas', 'CO₂', 'Gas or odour', 'six:8'),
@@ -99,6 +99,32 @@ export default [
   r('Group IV', 'Acetate', 'CH₃COO⁻', '6 M H₂SO₄, then smell', 'Vinegar odour', 'Acetic acid, CH₃COOH', 'Gas or odour', 'nine:13'),
   r('Group IV', 'Acetate', 'CH₃COO⁻', 'Concentrated H₂SO₄ and 96% ethanol', 'Fruity odour', 'Ethyl acetate, CH₃COOC₂H₅', 'Gas or odour', 'nine:13, 8')
 ];
+
+
+/*
+ * Drawing for each row above, in the same order: [kind, colour, colour] with colour names from C in
+ * lib/figures-lab.mjs. tube = [solution, precipitate]; layers = [top, bottom]; gas = [fume]; ring = brown ring.
+ * null = nothing drawn (the report gives two results).
+ */
+const FIGS = [
+  ['tube', null, 'white'], ['gas', null], ['tube', 'pink', null], ['tube', null, 'white'], ['tube', null, 'white'],
+  ['tube', 'yellowOrange', null], ['tube', 'deepBlue', null],
+  ['gas', null], ['tube', null, 'white'],
+  ['tube', null, 'white'], null,
+  ['gas', null], ['tube', null, 'black'],
+  ['tube', null, 'lightPink'], ['tube', null, 'yellow'], ['tube', null, 'white'],
+  ['tube', null, 'white'], ['tube', null, 'white'], ['tube', null, 'yellow'],
+  ['tube', 'blueBlack', null], ['tube', null, 'yellow'], ['layers', null, 'violet'],
+  ['tube', null, 'white'], ['tube', 'bloodRed', null],
+  ['tube', null, 'paleYellow'], ['layers', null, 'orange'], ['tube', 'violet', null],
+  ['tube', null, 'white'], null,
+  ['gas', 'reddishBrown'], ['ring'],
+  null,
+  ['tube', 'yellowGreen', null], ['tube', 'yellow', null], ['tube', 'violet', null],
+  ['gas', null], ['gas', null]
+];
+if (FIGS.length !== ROWS.length) throw new Error(`anions.mjs: ${FIGS.length} drawings for ${ROWS.length} rows`);
+export default ROWS.map((x, i) => ({ ...x, fig: FIGS[i], card: x.guide ? 'Hydrogen sulfide with metal ions' : x.an, cardIon: x.guide ? 'H₂S' : x.ion }));
 
 /* Memory aids. Each line restates report facts; the grouping and wording are study aids. */
 export const HOOKS = [

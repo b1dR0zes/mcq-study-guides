@@ -989,3 +989,30 @@ b .fx-n, strong .fx-n, th .fx-n { font-weight: 400; }
 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border-strong); margin-right: 7px; vertical-align: -1px; flex: none; }
 .an-ion { white-space: nowrap; color: var(--muted); }
 .cmp-views h3 .sw { width: 14px; height: 14px; }
+
+/* Anion picture board */
+.an-grp { margin: 28px 0 12px; font-size: var(--h3, 1.15rem); scroll-margin-top: 120px; }
+.an-grp .muted { font-weight: 400; font-size: var(--fs-sm); }
+.an-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+.an-card { border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); overflow: hidden; scroll-margin-top: 120px; }
+.an-head { display: flex; align-items: baseline; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.an-big { font-size: 1.45rem; font-weight: 750; letter-spacing: -0.01em; white-space: nowrap; }
+.an-name { font-weight: 600; color: var(--muted); }
+.an-tests { list-style: none; margin: 0; padding: 0; }
+.an-t { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; padding: 10px 16px; }
+.an-t + .an-t { border-top: 1px solid var(--border); }
+.an-fig { display: flex; align-items: center; justify-content: center; width: 52px; height: 58px; }
+.an-fig svg { width: 52px; height: 58px; }
+.an-nofig { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 46px; border: 1.5px dashed var(--border-strong); border-radius: 0 0 14px 14px; color: var(--muted); font-weight: 700; }
+.an-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.an-reag { font-size: var(--fs-sm); color: var(--muted); }
+.an-plus { font-weight: 700; color: var(--text); }
+.an-res { font-weight: 650; line-height: 1.35; }
+.an-prod { font-size: var(--fs-sm); }
+.an-tx .pg { align-self: flex-start; margin-top: 4px; }
+.an-tx .cmp-note { margin-top: 2px; }
+.recall-on .an-t:has(.rc:not(.shown)) { cursor: pointer; }
+.recall-on .an-t:has(.rc:not(.shown)) .an-fig [style*="fill:#"] { fill: transparent !important; }
+.recall-on .an-t:has(.rc:not(.shown)) .an-fig [style*="stroke:#"] { stroke: var(--faint) !important; }
+.recall-on .an-tx span.rc:not(.shown) { display: block; min-width: 0; }
+.sw { width: 14px; height: 14px; }
